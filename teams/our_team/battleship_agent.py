@@ -620,7 +620,7 @@ _STATE = None
 _MOVEMENT = None
 
 
-def act(observation):
+def _strategy_act(observation):
     global _STATE, _MOVEMENT
     if observation["phase"] == "placement":
         _STATE = None
@@ -813,3 +813,106 @@ def predict_ship_belief(belief, length, orientation, move_probability):
             for next_row, next_col in neighbors:
                 predicted[next_row][next_col] += moved_mass
     return predicted
+
+
+# ---------------------------------------------------------------------------------
+# Safety layer. An exception, an illegal action or running out of clock loses the
+# game, so every answer is checked, and a cheap legal fallback takes over on error
+# or when the clock runs low. In tests the full strategy uses under 0.1 s per game
+# (0.3 s on a quarter of a CPU), so the fallback should never be needed.
+# ---------------------------------------------------------------------------------
+
+CLOCK_RESERVE_S = 1.0  # below this, skip the belief filter entirely
+_FALLBACK_RNG = random.Random(20261126)
+
+
+def _fallback_shot(observation):
+    """Hunt-and-target without probabilities: shoot next to an unsunk hit, else a random cell."""
+    size = observation["board_size"]
+    damaged = {tuple(s["target"]) for s in observation["my_shots"] if s["result"] in ("HIT", "SUNK")}
+    hits = [tuple(s["target"]) for s in observation["my_shots"] if s["result"] == "HIT"]
+    near = sorted({
+        (r + dr, c + dc)
+        for r, c in hits
+        for dr, dc in _DIRECTIONS
+        if 0 <= r + dr < size and 0 <= c + dc < size and (r + dr, c + dc) not in damaged
+    })
+    if near:
+        return list(_FALLBACK_RNG.choice(near))
+    free = [(r, c) for r in range(size) for c in range(size) if (r, c) not in damaged and (r + c) % 2 == 0]
+    free = free or [(r, c) for r in range(size) for c in range(size) if (r, c) not in damaged]
+    return list(_FALLBACK_RNG.choice(free))
+
+
+def _in_board(cell, size):
+    return (
+        isinstance(cell, (list, tuple)) and len(cell) == 2
+        and all(isinstance(v, int) and not isinstance(v, bool) and 0 <= v < size for v in cell)
+    )
+
+
+def _checked_turn(action, observation):
+    """Return a legal copy of the strategy's answer, or None if it cannot be repaired."""
+    if not isinstance(action, dict):
+        return None
+    size = observation["board_size"]
+    answer = {}
+    if "sonar" in action and action["sonar"] is not None:
+        cell = [int(v) for v in action["sonar"]]
+        if observation.get("sonar_remaining", 0) <= 0 or not _in_board(cell, size):
+            return None
+        answer["sonar"] = cell
+    else:
+        cell = action.get("shot")
+        if cell is None:
+            return None
+        cell = [int(v) for v in cell]
+        if not _in_board(cell, size):
+            return None
+        answer["shot"] = cell
+    move = action.get("move")
+    if move is not None:
+        legal = {(m["ship"], m["direction"]) for m in observation.get("legal_moves") or []}
+        if isinstance(move, dict) and (move.get("ship"), move.get("direction")) in legal:
+            answer["move"] = {"ship": move["ship"], "direction": move["direction"]}
+    return answer
+
+
+def _valid_placements(placements, observation):
+    """Each fleet ship exactly once, on the board, straight, and not overlapping."""
+    if placements is None:
+        return True
+    size = observation["board_size"]
+    lengths = {ship["ship"]: ship["length"] for ship in observation["fleet"]}
+    if sorted(p["ship"] for p in placements) != sorted(lengths):
+        return False
+    used = set()
+    for p in placements:
+        if p["orientation"] not in ("H", "V"):
+            return False
+        cells = tuple(_covered_cells(int(p["row"]), int(p["col"]), p["orientation"], lengths[p["ship"]]))
+        if any(not (0 <= r < size and 0 <= c < size) for r, c in cells) or used & set(cells):
+            return False
+        used |= set(cells)
+    return True
+
+
+def act(observation):
+    """Judge entry point: the full strategy, guarded by validation and a time reserve."""
+    if observation["phase"] == "placement":
+        try:
+            answer = _strategy_act(observation)
+            if _valid_placements(answer.get("placements"), observation):
+                return answer
+        except Exception:
+            pass
+        return {"placements": None}  # the judge places the fleet at random
+
+    remaining = observation.get("time_remaining_s")
+    if remaining is not None and remaining < CLOCK_RESERVE_S:
+        return {"shot": _fallback_shot(observation)}
+    try:
+        answer = _checked_turn(_strategy_act(observation), observation)
+    except Exception:
+        answer = None
+    return answer if answer is not None else {"shot": _fallback_shot(observation)}

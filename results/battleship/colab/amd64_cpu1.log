@@ -1,0 +1,62 @@
+Unable to find image 'python:3.12-slim' locally
+3.12-slim: Pulling from library/python
+40748add9f4f: Pulling fs layer
+30cf67d7101c: Pulling fs layer
+e3e428093f5e: Pulling fs layer
+286d8c291daa: Pulling fs layer
+286d8c291daa: Waiting
+30cf67d7101c: Verifying Checksum
+30cf67d7101c: Download complete
+e3e428093f5e: Verifying Checksum
+e3e428093f5e: Download complete
+286d8c291daa: Verifying Checksum
+286d8c291daa: Download complete
+40748add9f4f: Verifying Checksum
+40748add9f4f: Download complete
+40748add9f4f: Pull complete
+30cf67d7101c: Pull complete
+e3e428093f5e: Pull complete
+286d8c291daa: Pull complete
+Digest: sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b
+Status: Downloaded newer image for python:3.12-slim
+python 3.12.16 numpy 2.5.5 cpus=1
+demo_a                   seed 770000 side A win=True  clock_left=4.94s reason=fleet_destroyed wall=0.4s
+demo_a                   seed 770001 side B win=True  clock_left=4.96s reason=fleet_destroyed wall=0.4s
+demo_a                   seed 770002 side A win=True  clock_left=4.94s reason=fleet_destroyed wall=0.4s
+demo_a                   seed 770003 side B win=True  clock_left=4.94s reason=fleet_destroyed wall=0.4s
+demo_a                   seed 770004 side A win=True  clock_left=4.94s reason=fleet_destroyed wall=0.4s
+demo_a                   seed 770005 side B win=True  clock_left=4.93s reason=fleet_destroyed wall=0.4s
+lab_best                 seed 770000 side A win=False clock_left=4.93s reason=fleet_destroyed wall=0.6s
+lab_best                 seed 770001 side B win=False clock_left=4.93s reason=fleet_destroyed wall=0.6s
+lab_best                 seed 770002 side A win=False clock_left=4.92s reason=fleet_destroyed wall=0.6s
+lab_best                 seed 770003 side B win=True  clock_left=4.92s reason=fleet_destroyed wall=0.6s
+lab_best                 seed 770004 side A win=True  clock_left=4.94s reason=fleet_destroyed wall=0.5s
+lab_best                 seed 770005 side B win=True  clock_left=4.93s reason=fleet_destroyed wall=0.5s
+edge_counter             seed 770000 side A win=True  clock_left=4.93s reason=fleet_destroyed wall=0.5s
+edge_counter             seed 770001 side B win=True  clock_left=4.93s reason=fleet_destroyed wall=0.5s
+edge_counter             seed 770002 side A win=True  clock_left=4.93s reason=fleet_destroyed wall=0.5s
+edge_counter             seed 770003 side B win=False clock_left=4.93s reason=fleet_destroyed wall=0.6s
+edge_counter             seed 770004 side A win=True  clock_left=4.94s reason=fleet_destroyed wall=0.5s
+edge_counter             seed 770005 side B win=True  clock_left=4.93s reason=fleet_destroyed wall=0.5s
+density_static           seed 770000 side A win=True  clock_left=4.92s reason=fleet_destroyed wall=0.6s
+density_static           seed 770001 side B win=True  clock_left=4.95s reason=fleet_destroyed wall=0.5s
+density_static           seed 770002 side A win=True  clock_left=4.94s reason=fleet_destroyed wall=0.5s
+density_static           seed 770003 side B win=True  clock_left=4.94s reason=fleet_destroyed wall=0.5s
+density_static           seed 770004 side A win=True  clock_left=4.93s reason=fleet_destroyed wall=0.6s
+density_static           seed 770005 side B win=True  clock_left=4.94s reason=fleet_destroyed wall=0.5s
+always_moving            seed 770000 side A win=True  clock_left=4.94s reason=fleet_destroyed wall=0.4s
+always_moving            seed 770001 side B win=True  clock_left=4.94s reason=fleet_destroyed wall=0.4s
+always_moving            seed 770002 side A win=True  clock_left=4.94s reason=fleet_destroyed wall=0.4s
+always_moving            seed 770003 side B win=False clock_left=4.94s reason=fleet_destroyed wall=0.4s
+always_moving            seed 770004 side A win=True  clock_left=4.95s reason=fleet_destroyed wall=0.4s
+always_moving            seed 770005 side B win=True  clock_left=4.93s reason=fleet_destroyed wall=0.4s
+
+SUMMARY
+  demo_a                   wins 6/6  min clock left 4.93s
+  lab_best                 wins 3/6  min clock left 4.92s
+  edge_counter             wins 5/6  min clock left 4.93s
+  density_static           wins 6/6  min clock left 4.92s
+  always_moving            wins 5/6  min clock left 4.93s
+  clock used per game: median 0.06s  max 0.08s of 5.00s
+  incidents attributed to our agent: 0
+  none
