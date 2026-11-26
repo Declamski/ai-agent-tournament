@@ -11,7 +11,7 @@
 | Road Trip | | |
 | Chess | | |
 | Battleship | | |
-| Catan | Goal-based planning with preconditions and effects; expected turns to afford each goal (expectation over dice, with trades); inference of the rival's hand from the log; exact longest-road computation; parameter tuning by self-play; tabular Q-learning over goals | `catan_agent.py`: tracker `_Tracker` (l. 235), planning `turns_to_afford` / `goal_values` / `_choose_goal` (l. 442–633), Q-table `goal_state` / `_goal_advantages` (l. 579–618), required functions (l. 793–835); training in `train_catan.py` |
+| Catan | Goal-based planning with preconditions and effects; opening lookahead in snake order; expected turns to afford each goal (expectation over dice, with trades); inference of the rival's hand from the log; exact longest-road computation; parameter tuning by self-play; tabular Q-learning over goals | `catan_agent.py`: tracker `_Tracker` (l. 235), planning `turns_to_afford` / `goal_values` / `_choose_goal` (l. 442–633), Q-table `goal_state` / `_goal_advantages` (l. 579–618), required functions (l. 793–835); training in `train_catan.py` |
 
 ## Training
 
@@ -144,7 +144,10 @@ Held-out seeds 1–300, each from both seats (600 games per line):
 |---|---|---|---|
 | v1: goal heuristic, card-count planning | 71.7% ± 1.8 | 85.0% | 57.0% ± 2.0 for the final |
 | v2: + rival tracker, tuning, goal Q | 73.0% ± 1.8 | 86.3% | 51.8% ± 2.0 for the final |
-| v3 (final): + expected turns, longest road, army | **78.0% ± 1.7** | 84.5% | |
+| v3: + expected turns, longest road, army | **78.0% ± 1.7** | 84.5% | |
+| v4 (final): + opening lookahead in snake order (from Will's PR #7) | 74.5% ± 1.8 | 85.8% | |
+
+Against Will's PR #7 (the #3 version plus an opening lookahead and a longest-road race), over 5,000 games on seeds 1–2,500: v3 won 48.1% ± 0.7, and v4 won 50.4% ± 0.7. Lowering the development-card weights against #7 gave 50.1–51.4% over 2,000 games each, within luck, so they were not changed.
 
 What we learned:
 1. **Planning changes made the real gains.** v3 against v1 is +7 points over 600 games (about 3.5 standard errors). With longest road and the army in the plan, the agent ends with longest road in 51% of games (24% before) and largest army in 32% (24% before).

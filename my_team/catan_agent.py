@@ -639,9 +639,44 @@ def _wins_now(observation):
 # Action scoring
 # ---------------------------------------------------------------------------------
 
-def _score_initial(observation, board, action, P):
+def _greedy_spots(board, taken, count, P):
+    """The `count` spots a greedy rival would take one after another."""
+    taken = set(taken)
+    picks = []
+    for _ in range(count):
+        spots = _free_spots(board, taken, set())
+        if not spots:
+            break
+        best = max(spots, key=lambda n: (_spot_value(board, n, {}, P), -n))
+        picks.append(best)
+        taken.add(best)
+    return picks
+
+
+def _opening_value(observation, board, node, P):
+    """Value of our first settlement on `node`, looking ahead in the snake order.
+
+    Placement goes A1, B1, B2, A2. If we place first, the rival places twice
+    before our second settlement, so we assume it takes the two best spots left.
+    If we place second, our two settlements come back to back. The first
+    settlement is worth its own value plus the best second spot still open.
+    (Ported from Will's PR #7.)
+    """
+    mine, theirs = _occupied(observation)
+    taken = mine | theirs | {node}
+    if not observation["opponent"]["settlements"]:  # we are A: the rival places twice in between
+        taken |= set(_greedy_spots(board, taken, 2, P))
+    first = _node_pips(board, node)
+    production = {r: first.get(r, 0) for r in RESOURCES}
+    second = max((_spot_value(board, n, production, P) for n in _free_spots(board, taken, set())), default=0.0)
+    return _spot_value(board, node, {}, P) + P.get("open_second", 1.0) * second
+
+
+def _score_initial(observation, board, action, P, lookahead=False):
     production = _production(board, observation["me"])
     if action["type"] == "BUILD_SETTLEMENT":
+        if lookahead and not observation["me"]["settlements"]:
+            return _opening_value(observation, board, action["node"], P)
         return _spot_value(board, action["node"], production, P)
     if action["type"] == "BUILD_ROAD":
         # Point the road at the best free spot two steps away.
@@ -772,7 +807,8 @@ def _scores(observation, P, use_q):
     phase = observation["phase"]
     actions = observation["actions"]
     if phase == "initial_placement":
-        return {a["id"]: _score_initial(observation, board, a, P) for a in actions}
+        # The opening lookahead is part of the advanced policy only.
+        return {a["id"]: _score_initial(observation, board, a, P, use_q) for a in actions}
     if phase == "move_robber" or all(a["type"] == "MOVE_ROBBER" for a in actions):
         need = _opponent_need(observation)[0]
         return {a["id"]: _score_robber(observation, board, a, P, need) for a in actions}
