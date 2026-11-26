@@ -8,8 +8,8 @@
 
 | Challenge | Algorithms | Where in the file |
 |---|---|---|
-| Road Trip | Uniform-cost search (Dijkstra); A\* with a Haversine heuristic; shortest-path insertion that avoids used cities; 2-opt hill climbing with random restarts | `roadtrip_agent.py`: `ucs`, `astar`, `local_search`, `solve` |
-| Chess | Material + piece-square evaluation with endgame mop-up; negamax alpha-beta with quiescence search, check extension, MVV-LVA and killer move ordering, iterative deepening | `chess_agent.py`: `evaluate_board`, `Searcher.negamax`; judge versions `evaluate`, `minimax`, `alphabeta` |
+| Road Trip | Uniform-cost search (Dijkstra); A\* with a Haversine heuristic; shortest-path insertion that avoids used cities; simulated annealing over 2-opt, or-opt and swap moves, then hill-climbing polish | `roadtrip_agent.py`: `ucs`, `astar`, `_anneal`, `_polish`, `local_search`, `solve` |
+| Chess | Material + piece-square evaluation with endgame mop-up; negamax alpha-beta with quiescence search, check extension, MVV-LVA and killer move ordering, iterative deepening | `chess_agent.py`: `evaluate_board`, `Searcher.negamax`, `Searcher.quiescence`, `Searcher.move_order_key`, `choose_move`; judge versions `evaluate`, `minimax`, `alphabeta` |
 | Battleship | CSP over hidden ship placements with forward checking; beam search assigning hits to ships; Bayes filter (predict + update) per ship length; a mixture of 10 filters reweighted by Bayes' rule; Bayesian sonar update with value of information; defensive placement and movement | `battleship_agent.py`: `consistent_placements`, `target_map`, `predict_ship_belief`, `sonar_likelihood`, `sonar_posterior`, `swept_move` |
 | Catan | Goal-based planning with preconditions and effects; rival hand inference from the public log; Longest Road race; opening lookahead in snake order; parameter tuning by self-play (hill climbing); tabular Q-learning over goals | `my_team/catan_agent.py`: `_Tracker`, `_goal_options`, `_choose_goal`, `_score_play`, `_road_race_score`, `_opening_value`, `goal_state`, `_goal_advantages`; required `state_features`, `action_value`, `q_update`, `heuristic_policy`. Training: `my_team/train_catan.py` |
 
@@ -24,7 +24,7 @@
 
 ## Tests
 
-`check_requirements` on the four agent files from `main` (commit `6c29208`), copied into one folder:
+`check_requirements` on the four agent files from `main` (commit `24e8457`), copied into one folder:
 
 ```
 PASS             Road Trip   Uniform-cost search / Dijkstra          optimal on 8 city pairs, 392 nodes expanded
@@ -49,8 +49,8 @@ Games played, by challenge (details in each section):
 
 | Challenge | Rivals | Games | Result |
 |---|---|---|---|
-| Road Trip | `demo_a`, `demo_b` in the professor harness | 1 instance | 15,697 km vs 16,202 km and 21,233 km |
-| Chess | `demo`, `demo_b`, our depth-2 baseline | 6 + 6 + 8 | 20 wins, all by checkmate |
+| Road Trip | `demo_a`, `demo_b` in the professor harness | 1 instance | 13,599 km vs 17,490 km and 21,265 km |
+| Chess | `baselines/chess_baseline.py` (seeds 1–50), `demo` (seeds 1–25) | 100 + 50 | 98.5–1.5 vs the baseline, 50–0 vs `demo` |
 | Battleship | 13 opponents (8 imitate likely classmate strategies), plus head to head between versions | 600 per opponent; 1,600 to 2,000 per version comparison | 79–97% per opponent; 56.9% vs the previous version |
 | Catan | demo A, demo B, our own baseline and earlier versions | 1,000 to 5,000 per comparison | 86.3% vs demo A, 100% vs demo B, 56.0% vs our baseline |
 
@@ -452,7 +452,7 @@ The cost of each goal is a precondition on the hand (`_goal_options`, `_deficit`
 - **Bank or port trade:** taken only if it reduces the cards missing for the goal without spending a card the goal needs. With more than 7 cards, a harmless trade is preferred to risking a discard on a 7.
 - **Year of Plenty:** picks the cards the goal is missing. **Monopoly:** names the resource the tracker says the rival holds.
 - **Roads:** the first edge of the shortest path (breadth-first search, `_road_plan`) to the best reachable spot.
-- **Knights:** played first when the card wins Largest Army or the robber blocks us. Otherwise a knight is still played before rolling when the rival has cards to steal.
+- **Knights:** played when the robber blocks us or when the card wins Largest Army.
 - **Robber** (`_score_robber`): the tile that costs the rival the most production, weighted up if it produces what the rival lacks for its next build, avoiding our own tiles, preferring tiles where we can steal.
 
 ### Algorithms
@@ -496,7 +496,7 @@ How the version history got there:
 | Version | Change | Result |
 |---|---|---|
 | v1 (PR #2) | Goal planner, robber, required functions, empty Q-table | 83/100 vs demo A, 100/100 vs demo B |
-| v2 (PR #3) | Rival tracker, tuned `PARAMS`, Q-table over goals | Advanced vs its baseline 53.1% over 1,000 games; the Q-table's own effect 50.0% (neutral) |
+| v2 (PR #3) | Rival tracker, tuned `PARAMS`, Q-table over goals | 53.1% vs v1-style baseline over 1,000 games; the Q-table alone added 50.0% (neutral) |
 | v3 (PR #7, current) | Longest Road race, opening lookahead, safer fallback | **54.3% ± 1.4%** vs v2 over 5,000 games |
 
 #### Everything we tested
@@ -505,7 +505,7 @@ Each row is a change to the agent of the time, played head to head against the v
 
 | Idea | Result | Kept? |
 |---|---|---|
-| Tuned parameters (PR #3) | 53.4% vs the hand-set baseline, 1,000 games | yes |
+| Rival hand tracker + tuned parameters (PR #3) | 53.4% vs baseline (tuning alone), 1,000 games | yes |
 | Goal Q-table (PR #3) | 50.0% vs tuned only; 3× and 6× weight: 49.0%, 48.2% | kept at weight 1 (required learned value; neutral) |
 | Longest Road race (PR #7) | 53.7%, 3,000 games | yes |
 | Opening lookahead in snake order (PR #7) | 50.9% alone, 55.0% together with the road race, 3,000 games | yes (together) |
@@ -535,16 +535,16 @@ Each row is a change to the agent of the time, played head to head against the v
 TODO: experiments still running at the time of writing. Add their final results here, and update the current-`main` table if the agent changes.
 
 What we learned:
-1. **Planning changes made the real gains** (rival tracker, Longest Road race, opening lookahead). Small rule and weight changes moved nothing: 13 screens all landed inside 48.8–50.9%.
+1. **Planning changes made the real gains** (rival tracker, Longest Road race, opening lookahead). Tuning single numbers moved nothing: 13 single-parameter screens all landed inside 48.8–50.9%.
 2. **The learned Q-table is neutral.** It changes the goal in about 3.7% of turns, more weight makes the agent slightly worse, and switching it off gives 50.2%. Our explanation: with dice and hidden cards, each (state, goal) value is very noisy, and the planner already ranks goals well. We keep it at weight 1, where it can't hurt.
-3. **Monte Carlo rollouts are too slow or too noisy here.** Even with perfect information, the gain shrinks to +1 to +3 points at a speed that fits the 5 s clock, and the legal version's 52.1% did not hold on fresh seeds.
+3. **Monte Carlo rollouts are too slow or too noisy here.** Even with perfect information, the opening gain fits the 5 s clock only at about +1 to +2 points, which did not survive fresh seeds.
 
 ### Time and memory
 
 - No search, only arithmetic over the 54 nodes. The slowest of 3,000 games used 0.13 s of thinking out of the 5 s clock.
 - The board model is built once per game. The tracker replays only the log entries it hasn't seen yet.
 - Below 0.2 s left, the agent returns the first legal action. Any exception falls back to the baseline, then to a legal action.
-- The Q-table (1,442 entries) and the parameters are stored inside the file. The whole file is about 90 KB.
+- The Q-table (1,442 entries) and the parameters are stored inside the file, about 87 KB in total.
 
 ### Limits
 
@@ -557,7 +557,7 @@ Generative AI was used to assist with implementing, testing and documenting the 
 
 # Use of generative AI
 
-- **Road Trip, Chess, Catan:** Claude Code (Anthropic) was used to help write and test the agents, run the experiments and draft this README.
+- **Road Trip, Chess, Catan:** Claude (Anthropic), through Claude Code, was used to help write and test the agents, run the experiments and draft this README.
 - **Battleship:** Claude, and GPT models through Codex and Cursor, were used to help build the experiment harness and candidate agents, and to run and summarise experiments.
 - The team reviewed every result, re-ran the key checks, and can explain every algorithm.
 - TODO: each member confirms this statement matches the tools they used.
