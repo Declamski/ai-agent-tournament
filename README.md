@@ -59,6 +59,15 @@ Games played, by challenge (details in each section):
 | Battleship | 13 opponents (8 imitate likely classmate strategies), plus head to head between versions | 600 per opponent; 1,600 to 2,000 per version comparison | 79–97% per opponent; 56.9% vs the previous version |
 | Catan | demo A, demo B, our own baseline and earlier versions | 1,000 to 10,000 per comparison | 89.4% vs demo A, 100% vs demo B, 60.5% vs our baseline |
 
+Full matches of the hand-in zip on Google Colab (free runtime, Python 3.13, 2 vCPUs), with the real limits. Details are in `results/colab/final_colab_test/`.
+
+| Opponent | Road Trip | Chess | Battleship | Catan | Points | Incidents |
+|---|---|---|---|---|---|---|
+| `demo_b` | won, 12,303 vs 19,344 km | won 2–0 | won, 5 sunk vs 0 | won 7–2 VP | 4–0 | 0 |
+| `demo_a` | won, 12,595 vs 16,199 km | won 2–0 | won, 5 sunk vs 2 | won 7–5 VP | 4–0 | 0 |
+
+Lowest clock left of the 5 s budget across both matches: chess 2.30 s, Battleship 4.79 s, Catan 4.83 s. `check_requirements` passed 14/14 on Colab too.
+
 ## Dependencies and known limitations
 
 - `chess_agent.py` imports `chess` (python-chess), only for the rules. `battleship_agent.py` imports `numpy`. `roadtrip_agent.py` and `catan_agent.py` use only the standard library.
