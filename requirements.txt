@@ -1,4 +1,0 @@
-catanatron==3.2.1
-psutil>=5.9
-numpy>=1.24
-networkx>=3.0
