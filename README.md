@@ -16,12 +16,12 @@
 | Road Trip | Uniform-cost search (Dijkstra); A\* with a Haversine heuristic; shortest-path insertion that avoids used cities; simulated annealing over 2-opt, or-opt and swap moves, then hill-climbing polish | `roadtrip_agent.py`: `ucs`, `astar`, `_anneal`, `_polish`, `local_search`, `solve` |
 | Chess | Material + piece-square evaluation with endgame mop-up; negamax alpha-beta with quiescence search, check extension, MVV-LVA and killer move ordering, iterative deepening | `chess_agent.py`: `evaluate_board`, `Searcher.negamax`, `Searcher.quiescence`, `Searcher.move_order_key`, `choose_move`; judge versions `evaluate`, `minimax`, `alphabeta` |
 | Battleship | CSP over hidden ship placements with forward checking; beam search assigning hits to ships; Bayes filter (predict + update) per ship length; a mixture of 10 filters reweighted by Bayes' rule; Bayesian sonar update with value of information; defensive placement and movement | `battleship_agent.py`: `consistent_placements`, `target_map`, `predict_ship_belief`, `sonar_likelihood`, `sonar_posterior`, `swept_move` |
-| Catan | Goal-based planning with preconditions and effects; rival hand inference from the public log; Longest Road race; opening lookahead in snake order; parameter tuning by self-play (hill climbing); tabular Q-learning over goals; learned linear position value (logistic regression) with one-step lookahead | `my_team/catan_agent.py`: `_Tracker`, `_goal_options`, `_choose_goal`, `_score_play`, `_road_race_score`, `_opening_value`, `goal_state`, `_goal_advantages`, `_v_features`, `_v_after`, `_best_with_value`; required `state_features`, `action_value`, `q_update`, `heuristic_policy`. Training: `my_team/train_catan.py`, `my_team/train_value_catan.py` |
+| Catan | Goal-based planning with preconditions and effects; rival hand inference from the public log; Longest Road race; opening lookahead in snake order; parameter tuning by self-play (hill climbing); tabular Q-learning over goals; learned linear position value (logistic regression) with one-step lookahead | `catan_agent.py`: `_Tracker`, `_goal_options`, `_choose_goal`, `_score_play`, `_road_race_score`, `_opening_value`, `goal_state`, `_goal_advantages`, `_v_features`, `_v_after`, `_best_with_value`; required `state_features`, `action_value`, `q_update`, `heuristic_policy`. Trained offline by `train_catan.py` and `train_value_catan.py` (team repository only, not submitted) |
 
 ## Training
 
 - **Road Trip, Chess, Battleship:** nothing is learned. Their numbers are hand-set or picked by the experiments described in their sections.
-- **Catan:** three offline steps, all stored inside `catan_agent.py`. Nothing is trained during a match. `python my_team/train_catan.py --write` runs the first two and writes them into the `LEARNED` block.
+- **Catan:** three offline steps, all stored inside `catan_agent.py`. Nothing is trained during a match, and the agent reads no other file. The training scripts live in the team repository's `my_team/` folder and are not part of the submission. `python my_team/train_catan.py --write` runs the first two and writes them into the `LEARNED` block.
   1. **Parameter tuning by self-play (hill climbing).** Each round multiplies 3 of the 24 numbers by a random factor between 0.7 and 1.35. The change is kept only if the new version beats the current one by more than a margin, over paired games (each seed played from both seats). Script defaults: 40 rounds, 150 seeds per test, 3% margin. The stored `PARAMS` differ from the hand-set `BASE_PARAMS` in 3 numbers: sheep weight 0.8 → 0.939, new-resource bonus 1.5 → 1.644, trade-completes-goal score 75 → 71.2.
   2. **Tabular Q-learning over goals,** against demo A and against our own baseline, with ε-greedy exploration (default ε = 0.15), α = 0.1, γ = 0.95, default 8,000 games. The stored table has 1,442 (state, goal) entries.
   3. **Learned position value V(s):** `python my_team/train_value_catan.py my_team/catan_agent.py <games> --write` plays self-play games, labels every position by who won, fits the weights by L2 logistic regression and rewrites only the `VALUE WEIGHTS` block. The stored weights come from 40,000 games (seeds 0–39,999, 1.34M positions).
@@ -62,7 +62,7 @@ Games played, by challenge (details in each section):
 ## Dependencies and known limitations
 
 - `chess_agent.py` imports `chess` (python-chess), only for the rules. `battleship_agent.py` imports `numpy`. `roadtrip_agent.py` and `catan_agent.py` use only the standard library.
-- The Catan offline tools (`train_catan.py`, `train_value_catan.py`, `compare_catan.py`) import the course's `games.catan.engine` (and `train_value_catan.py` imports `numpy`). They are never run in a match.
+- The Catan offline tools (`train_catan.py`, `train_value_catan.py`, `compare_catan.py`) import the course's `games.catan.engine` (and `train_value_catan.py` imports `numpy`). They stay in the team repository, are not part of the submission, and are never run in a match. `catan_agent.py` needs none of them.
 - Main weaknesses (details under each section's "Limits"): chess searches only depth 2 to 3, Battleship models rival movement as random, and the Catan Q-table barely changes play.
 
 # Technical explanation
@@ -434,7 +434,7 @@ Generative AI (Claude, and GPT models through Codex and Cursor) was used to help
 
 ## Catan
 
-Agent: `my_team/catan_agent.py`. Offline tools: `my_team/train_catan.py` (parameter tuning and Q-learning), `my_team/train_value_catan.py` (learned position value) and `my_team/compare_catan.py` (head-to-head benchmark).
+Agent: `catan_agent.py`, a single self-contained file: every learned number is written into it, and it imports only `math`, `random` and `collections`. Offline tools, kept in the team repository and not submitted: `my_team/train_catan.py` (parameter tuning and Q-learning), `my_team/train_value_catan.py` (learned position value) and `my_team/compare_catan.py` (head-to-head benchmark).
 
 ### Problem formulation
 
