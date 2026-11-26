@@ -1,0 +1,261 @@
+{
+ "machine": "Google Colab (free runtime), run from the Tournament notebook's code path on 2026-11-26 22:43 UTC",
+ "env": {
+  "python": "3.13.18",
+  "cpus": 2,
+  "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "ram_gb": 13.6
+ },
+ "team_A": "Team_XX.zip (agents built from main 297c0b9; agent files identical to main f922df0)",
+ "team_md5": {
+  "Team_XX/battleship_agent.py": "116efc9bbab4afc36036704b610af922",
+  "Team_XX/catan_agent.py": "1646c524d37fe1d5321a5a0054a7c5f4",
+  "Team_XX/README.md": "3d28b3c5faa76e081110f7841863baaf",
+  "Team_XX/chess_agent.py": "6933d4218210c4687fb7a169e737c0ff",
+  "Team_XX/roadtrip_agent.py": "925b730c73254a46be18f33aae140771"
+ },
+ "checks": [
+  [
+   "Road Trip",
+   "Uniform-cost search / Dijkstra",
+   "PASS",
+   "optimal on 8 city pairs, 392 nodes expanded"
+  ],
+  [
+   "Road Trip",
+   "A* with a geographic heuristic",
+   "PASS",
+   "optimal on 8 city pairs, 184 nodes expanded"
+  ],
+  [
+   "Road Trip",
+   "A* expands no more nodes than UCS",
+   "PASS",
+   "A* 184 vs UCS 392"
+  ],
+  [
+   "Road Trip",
+   "Local search / optimization",
+   "PASS",
+   "tour improved from 16810 to 7480"
+  ],
+  [
+   "Chess",
+   "Heuristic evaluation function",
+   "PASS",
+   "ranks material correctly from White's point of view"
+  ],
+  [
+   "Chess",
+   "Minimax with alpha-beta pruning",
+   "PASS",
+   "same value as minimax with fewer nodes on 4 positions"
+  ],
+  [
+   "Chess",
+   "Depth-limited search",
+   "PASS",
+   "depth 1 visits 32 nodes, depth 2 visits 128"
+  ],
+  [
+   "Battleship",
+   "Constraints over hidden ship positions",
+   "PASS",
+   "all placements found on 4 constraint sets"
+  ],
+  [
+   "Battleship",
+   "Bayesian update from noisy sonar",
+   "PASS",
+   "Bayes update exact on 3 cases"
+  ],
+  [
+   "Battleship",
+   "Transition model / belief prediction",
+   "PASS",
+   "belief correctly propagated through the transition model"
+  ],
+  [
+   "Catan",
+   "State abstraction",
+   "PASS",
+   "5 distinct abstract states from 6 observations"
+  ],
+  [
+   "Catan",
+   "Value estimate for actions",
+   "PASS",
+   "a finite value for every legal action tested"
+  ],
+  [
+   "Catan",
+   "Q-learning update",
+   "PASS",
+   "matches the Q-learning update rule"
+  ],
+  [
+   "Catan",
+   "Baseline heuristic policy",
+   "PASS",
+   "always returns a legal action"
+  ]
+ ],
+ "matches": {
+  "demo_b": {
+   "seed": 924629445,
+   "points": {
+    "A": 4.0,
+    "B": 0.0
+   },
+   "winner": "A",
+   "duration_s": 10.0,
+   "games": [
+    {
+     "game": "road_trip",
+     "winner": "A",
+     "reason": "shorter_route",
+     "score": {
+      "A": "12,303 km",
+      "B": "19,344 km"
+     },
+     "incidents": [],
+     "duration_s": 4.67,
+     "clock_left_s": []
+    },
+    {
+     "game": "chess",
+     "winner": "A",
+     "reason": "checkmate / checkmate",
+     "score": {
+      "A": "2",
+      "B": "0"
+     },
+     "incidents": [],
+     "duration_s": 4.27,
+     "clock_left_s": [
+      {
+       "A": 2.89,
+       "B": 4.99
+      },
+      {
+       "A": 3.28,
+       "B": 4.99
+      }
+     ]
+    },
+    {
+     "game": "battleship",
+     "winner": "A",
+     "reason": "fleet_destroyed",
+     "score": {
+      "A": "17 hits, 5 sunk",
+      "B": "4 hits, 0 sunk"
+     },
+     "incidents": [],
+     "duration_s": 0.61,
+     "clock_left_s": [
+      {
+       "A": 4.79,
+       "B": 4.99
+      }
+     ]
+    },
+    {
+     "game": "catan",
+     "winner": "A",
+     "reason": "reached_victory_points",
+     "score": {
+      "A": "7 VP",
+      "B": "2 VP"
+     },
+     "incidents": [],
+     "duration_s": 0.46,
+     "clock_left_s": [
+      {
+       "A": 4.83,
+       "B": 4.99
+      }
+     ]
+    }
+   ]
+  },
+  "demo_a": {
+   "seed": 1791942754,
+   "points": {
+    "A": 4.0,
+    "B": 0.0
+   },
+   "winner": "A",
+   "duration_s": 9.9,
+   "games": [
+    {
+     "game": "road_trip",
+     "winner": "A",
+     "reason": "shorter_route",
+     "score": {
+      "A": "12,595 km",
+      "B": "16,199 km"
+     },
+     "incidents": [],
+     "duration_s": 4.67,
+     "clock_left_s": []
+    },
+    {
+     "game": "chess",
+     "winner": "A",
+     "reason": "checkmate / checkmate",
+     "score": {
+      "A": "2",
+      "B": "0"
+     },
+     "incidents": [],
+     "duration_s": 4.4,
+     "clock_left_s": [
+      {
+       "A": 2.3,
+       "B": 4.96
+      },
+      {
+       "A": 3.88,
+       "B": 4.98
+      }
+     ]
+    },
+    {
+     "game": "battleship",
+     "winner": "A",
+     "reason": "fleet_destroyed",
+     "score": {
+      "A": "17 hits, 5 sunk",
+      "B": "9 hits, 2 sunk"
+     },
+     "incidents": [],
+     "duration_s": 0.47,
+     "clock_left_s": [
+      {
+       "A": 4.84,
+       "B": 4.98
+      }
+     ]
+    },
+    {
+     "game": "catan",
+     "winner": "A",
+     "reason": "reached_victory_points",
+     "score": {
+      "A": "7 VP",
+      "B": "5 VP"
+     },
+     "incidents": [],
+     "duration_s": 0.35,
+     "clock_left_s": [
+      {
+       "A": 4.88,
+       "B": 4.98
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
