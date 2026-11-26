@@ -1,0 +1,16 @@
+team: 400 games per opponent, seeds 1200000+
+
+| Opponent | Win % [Wilson 95] | Draw | Our turns to sink (n sunk) | Their turns to sink (n sunk) | Points % |
+|---|---:|---:|---:|---:|---:|
+| cm1_hunt_parity | 92.2% [89.2%, 94.5%] | 0 | 57.7 (367) | 57.1 (28) | 92.2% |
+| cm2_density_static | 94.5% [91.8%, 96.3%] | 0 | 44.2 (378) | 42.5 (22) | 94.5% |
+| cm3_density_m25 | 90.0% [86.7%, 92.6%] | 0 | 56.9 (359) | 49.5 (38) | 90.0% |
+| cm4_density_always | 86.2% [82.5%, 89.3%] | 1 | 62.2 (343) | 47.8 (52) | 86.4% |
+| cm5_filter_q25_sonar | 82.5% [78.5%, 85.9%] | 1 | 54.3 (330) | 64.7 (69) | 82.6% |
+| cm6_decay_k10 | 87.5% [83.9%, 90.4%] | 0 | 52.9 (350) | 71.0 (50) | 87.5% |
+| cm7_edge_filter | 71.5% [66.9%, 75.7%] | 0 | 62.8 (286) | 66.8 (113) | 71.5% |
+| cm8_cluster_evade | 82.8% [78.7%, 86.1%] | 5 | 56.3 (323) | 51.8 (56) | 83.4% |
+| demo_a | 96.8% [94.5%, 98.1%] | 1 | 58.9 (385) | 62.8 (12) | 96.9% |
+| **pool mean** | 87.1% [86.0%, 88.2%] | | | | 87.2% |
+
+"$PY" -B -m lab.battleship.exp_refine_b.run --agent  --opp  demo_a --games 40  217.09s user 1.41s system 580% cpu 37.626 total

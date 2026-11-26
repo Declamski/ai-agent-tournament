@@ -35,7 +35,7 @@ The rival's movement rate is unknown and need not be random, so we run five filt
 
 **Sonar (Bayes and value of information).** The sonar likelihood is the published sensor model, renormalised at the board edge (`sonar_likelihood` and `sonar_posterior`). A reading updates each ship's placement distribution through the distribution of segments in the 3×3 region, which combines all ships' region counts by convolution. We scan only when no unresolved hit remains and the hunt map is flat (from our 13th turn on, peak probability below 0.30 and below 2.25× the mean). In that case a shot is unlikely to hit, and a scan is worth more. The scan centre maximises the expected information about the region's count.
 
-**Defence.** For placement we sample 48 legal fleets and keep the one least exposed to a standard density shooter. Until we are hit, a random ship moves each turn, so the rival's old misses near our ships go stale. After a hit, we move the ship that most reduces risk around the rival's recent hits.
+**Defence.** For placement we sample 48 legal fleets and keep the one least exposed to a standard density shooter. Until we are hit, we move toward cells that a miss-trusting density shooter has probably already fired at (`swept_move`). We never see enemy misses, so we simulate such a shooter, with every shot a miss, to estimate how likely each cell was already shot, and step into those cells and away from cells it is about to fire at. A shooter that treats a miss as permanent then wastes its search on a cell we now occupy. After a hit, we move the ship that most reduces risk around the rival's recent hits.
 
 ### Baseline against improved version
 
@@ -47,6 +47,8 @@ All comparisons used the official engine through a simulator that reproduces the
 | Our adaptive filter, conditional sonar | 45.3 (400) | 59.3 (394) | 64.0 (393) |
 
 The classic method is equally fast against still fleets but fails against moving ones, because it treats an old miss as proof. Our final agent wins 98.2% of games against `demo_a` and 91.0% against a classic density shooter (400 games each).
+
+To check against the opponents we will actually meet, we also wrote eight classmate-style agents from the template and course material (hunt-and-parity, classic density shooters that never move, move 25% or always, a q=0.25 filter with naive sonar, a decaying-miss shooter, edge-hugging and clustered placements, evade-after-hit). Against them the `swept_move` defence raised our mean win rate from 85.5% to 89.0% (1,200 games each, 95% intervals about ±0.7). It won 54.4% [51.6, 57.2] head-to-head against the previous version (1,200 games). The gain is against shooters that trust old misses (+3 to +9 points) and zero against filters that forget them (`results/battleship/exp_refine_b/REPORT.md`).
 
 Defence was chosen for its worst case across seven hunting styles (edge-first, perimeter-first, centre-first, checkerboard, density, our own filter, and an edge hunter that expects inward drift). The previous edge-only defence lost badly to an edge-first hunter. The new placement raised the worst case from 64.1 to 70.0 turns, and our win rate against that hunter from 57.2% to 68.8%. Head-to-head against the previous version it ties (50.6%, 1,200 games).
 
@@ -69,7 +71,7 @@ Every answer passes through a safety layer:
 
 - Free ships are modelled independently per length, so correlations between ships are only approximated. Whole-fleet particle filtering did not help within our time budget.
 - The transition model assumes uniform moves. A rival that moves its ships in a purposeful way is matched only roughly, by the closest `q` mixture.
-- Our tests used a broad set of opponents we wrote ourselves. Real teams may hunt in ways we did not try.
+- Our tests used opponents we wrote ourselves, including eight guessed at from the template and course material. Real teams may hunt in ways we did not try. The `swept_move` model assumes a density shooter that trusts old misses, and gives no benefit against one that does not. Our weakest matchups are edge-hugging fleets (about 72%) and filter shooters with sonar (about 82%), where our own hunt is slower.
 - We use only a small fraction of the clock. Giving the same filter more compute (9 movement hypotheses, 4× wider hit beam) did not help (47.8% head-to-head), nor did whole-fleet sampling or lookahead targeting, so the remaining gains are more likely in modelling how real rivals move and hunt than in more search.
 
 ## Use of generative AI
