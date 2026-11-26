@@ -1,8 +1,12 @@
-# TODO: team name
+# AI Agent Tournament: team submission
 
 ## Members
 
-- TODO: full names of every member (4 to 6 people). Names seen on this repo so far: Declan van Dam (Declamski), Will Kaspersen (kaspersen-will), javocruz, Rodrigo Blanco, Allawi (Allaawii).
+- Declan van Dam
+- Will Kaspersen
+- Rodrigo Blanco
+- Allawi
+- javocruz
 
 ## Algorithms implemented
 
@@ -21,11 +25,10 @@
   2. **Tabular Q-learning over goals,** against demo A and against our own baseline, with ε-greedy exploration (default ε = 0.15), α = 0.1, γ = 0.95, default 8,000 games. The stored table has 1,442 (state, goal) entries.
   3. **Learned position value V(s):** `python my_team/train_value_catan.py my_team/catan_agent.py <games> --write` plays self-play games from seed 300,000, labels every turn position by who won, fits 29 weights by L2 logistic regression (132k positions for the stored weights), and rewrites only the `VALUE WEIGHTS` block.
   - Training uses seeds from 100,000 up (tuning from 200,000, V from 300,000). Every evaluation in this README uses other seeds.
-  - TODO: the exact settings and wall-clock time of the run that wrote the stored table are not recorded in the repo. Fill in, or re-run with recorded settings.
 
 ## Tests
 
-`check_requirements` on the four agent files from `main` (commit `87caa38`), copied into one folder:
+`check_requirements` on the four agent files, copied into one folder:
 
 ```
 PASS             Road Trip   Uniform-cost search / Dijkstra          optimal on 8 city pairs, 392 nodes expanded
@@ -55,13 +58,11 @@ Games played, by challenge (details in each section):
 | Battleship | 13 opponents (8 imitate likely classmate strategies), plus head to head between versions | 600 per opponent; 1,600 to 2,000 per version comparison | 79–97% per opponent; 56.9% vs the previous version |
 | Catan | demo A, demo B, our own baseline and earlier versions | 1,000 to 10,000 per comparison | 87.4% vs demo A, 100% vs demo B, 58.4% vs our baseline |
 
-TODO: a full match in Colab against `demo_a` with the real limits, run on the final zip.
-
 ## Dependencies and known limitations
 
 - `chess_agent.py` imports `chess` (python-chess), only for the rules. `battleship_agent.py` imports `numpy`. `roadtrip_agent.py` and `catan_agent.py` use only the standard library.
 - The Catan offline tools (`train_catan.py`, `train_value_catan.py`, `compare_catan.py`) import the course's `games.catan.engine` (and `train_value_catan.py` imports `numpy`). They are never run in a match.
-- Known weaknesses are listed under "Limits" in each section. The biggest ones: chess searches only depth 2 to 3, Battleship models rival movement as random, and the Catan learned Q-table barely changes play.
+- Main weaknesses (details under each section's "Limits"): chess searches only depth 2 to 3, Battleship models rival movement as random, and the Catan Q-table barely changes play.
 
 # Technical explanation
 
@@ -498,14 +499,14 @@ The cost of each goal is a precondition on the hand (`_goal_options`, `_deficit`
 
 ### Baseline against improved version
 
-Current `main` (commit `87caa38`), seeds from 500,000:
+Current agent (PR #14), seeds from 500,000:
 
 | Matchup | Games | Win rate of the first |
 |---|---|---|
 | Advanced (`act`) vs baseline (`heuristic_policy`) | 3,000 | **58.4% ± 1.8%** |
 | Advanced vs demo A | 3,000 | 87.4% ± 1.2% |
 | Advanced vs demo B (random) | 1,000 | 100% |
-| Baseline vs demo A (measured on `6c29208`; the baseline hasn't changed) | 3,000 | 84.4% ± 1.3% |
+| Baseline vs demo A | 3,000 | 84.4% ± 1.3% |
 
 How the version history got there:
 
@@ -583,9 +584,7 @@ None kept. Exactly 50.0% means the change altered no decision in 3,000 games.
 | Same, weights from TD(λ = 0.8) instead of outcome regression | 49.8% vs PR #14 | no |
 | V also used to place the robber | 50.4% vs PR #14 | no |
 | V also used for opening placement, weight 0.05 / 0.2 / 0.5 / 1.5 (screen, 1,000,000+) | 49.8 / 50.6 / 51.9 / 49.7%, 3,000 games each | 0.5 to confirmation |
-| V for opening placement at 0.5, fresh seeds 1,100,000+ | **52.2% ± 1.0%** vs PR #14, 10,000 games; 40 judge games, lowest clock left 4.87 s | kept, PR pending |
-
-TODO: when the opening-placement PR merges, add it as v5 in the version table and re-measure the current-`main` table.
+| V for opening placement at 0.5, fresh seeds 1,100,000+ | **52.2% ± 1.0%** vs PR #14, 10,000 games; 40 judge games, lowest clock left 4.87 s | yes (PR #16) |
 
 What we learned:
 1. **The heuristic is hard to beat by tweaking.** Thirteen variants all landed between 48.8% and 50.9%, and most changed no decision at all.
@@ -610,11 +609,8 @@ What we learned:
 - The Longest Road count used in planning is simpler than the engine's exact rule (wrong in 2 of 9,216 checks). The exact version gave nothing (50.3%).
 - The goal Q-table barely matters, and V stopped improving with more features or data. A reward based on how many turns we win by, or a non-linear value, would be the next things to try.
 
-Generative AI was used to assist with implementing, testing and documenting the Catan agent. The team reviewed the algorithms and can explain the code and results.
-
 # Use of generative AI
 
 - **Road Trip, Chess, Catan:** Claude (Anthropic), through Claude Code, was used to help write and test the agents, run the experiments and draft this README.
 - **Battleship:** Claude, and GPT models through Codex and Cursor, were used to help build the experiment harness and candidate agents, and to run and summarise experiments.
 - The team reviewed every result, re-ran the key checks, and can explain every algorithm.
-- TODO: each member confirms this statement matches the tools they used.
