@@ -198,6 +198,7 @@ class Belief:
         self.prior = {}
         self.last_predictive = None
         self.last_turn = 0
+        self.seen_turn = 0  # turn number of the latest of our actions already assimilated
         self.sonar_centers = []
         self.regions = None
         self.edge = np.array([edge_distance(cell, size) for cell in range(self.n)])
@@ -227,35 +228,45 @@ class Belief:
         weights /= np.maximum(totals[:, None], 1e-15)
 
     def observe(self, observation):
-        latest_shot = observation["my_shots"][-1:]
-        if latest_shot and latest_shot[0]["turn"] > self.last_turn:
-            shot = latest_shot[0]
-            cell, turn = self.index(shot["target"]), shot["turn"]
-            hit = shot["result"] != "MISS"
-            if len(self.q) > 1 and self.last_predictive is not None:
-                full = self.last_predictive if hit else 1 - self.last_predictive
-                updated = self.model_weight * np.clip(full, 0.002, 0.998)
-                self.model_weight = 0.995 * updated / updated.sum() + 0.005 / len(self.q)
-            if hit:
-                self.damage[cell] = True
-                self.hit_time[cell] = turn
-                self.first_hit_prior[cell] = self.prior
-                self.refresh_legality()
-                if shot["result"] == "SUNK":
-                    self.resolve_sink(cell, shot["sunk_length"])
-            elif not shot.get("already_damaged"):
-                self.misses[cell] = turn
-            if OFFENCE == "filter" and (hit or not shot.get("already_damaged")):
-                for length, geom in self.geom.items():
-                    if self.counts[length]:
-                        self.p[length][:, geom.covering[cell]] = 0.0
-                        self.normalise(length, self.p[length], geom.covering[cell])
+        # Normally exactly one action of ours is new. Process every unseen one in
+        # order, so a turn answered outside the filter (safety fallback) or a
+        # fresh state joining mid-game still records every hit and sink.
+        unseen = sorted(
+            (entry for entry in observation["my_shots"] + observation["my_sonar"] if entry["turn"] > self.seen_turn),
+            key=lambda entry: entry["turn"],
+        )
+        for entry in unseen:
+            if "target" in entry:
+                self.observe_shot(entry, entry["turn"] == self.last_turn + 1)
+            else:
+                if self.regions is None:
+                    self.prepare_regions()
+                region = self.regions[self.index(entry["center"])]
+                self.assimilate_scan(region, entry["reading"], observation["sonar_correct_probability"])
+            self.seen_turn = entry["turn"]
 
-        latest_scan = observation["my_sonar"][-1:]
-        if latest_scan and latest_scan[0]["turn"] > self.last_turn:
-            scan = latest_scan[0]
-            region = self.regions[self.index(scan["center"])]
-            self.assimilate_scan(region, scan["reading"], observation["sonar_correct_probability"])
+    def observe_shot(self, shot, predicted):
+        cell, turn = self.index(shot["target"]), shot["turn"]
+        hit = shot["result"] != "MISS"
+        # last_predictive belongs to our previous action only.
+        if len(self.q) > 1 and self.last_predictive is not None and predicted:
+            full = self.last_predictive if hit else 1 - self.last_predictive
+            updated = self.model_weight * np.clip(full, 0.002, 0.998)
+            self.model_weight = 0.995 * updated / updated.sum() + 0.005 / len(self.q)
+        if hit:
+            self.damage[cell] = True
+            self.hit_time[cell] = turn
+            self.first_hit_prior[cell] = self.prior
+            self.refresh_legality()
+            if shot["result"] == "SUNK":
+                self.resolve_sink(cell, shot["sunk_length"])
+        elif not shot.get("already_damaged"):
+            self.misses[cell] = turn
+        if OFFENCE == "filter" and (hit or not shot.get("already_damaged")):
+            for length, geom in self.geom.items():
+                if self.counts[length]:
+                    self.p[length][:, geom.covering[cell]] = 0.0
+                    self.normalise(length, self.p[length], geom.covering[cell])
 
     def predict(self):
         for length, geom in self.geom.items():
@@ -332,7 +343,8 @@ class Belief:
             for cell in cells:
                 self.hit_time.pop(cell, None)
                 self.first_hit_prior.pop(cell, None)
-        self.counts[length] -= 1
+        if self.counts[length] > 0:
+            self.counts[length] -= 1
 
     def target_map(self):
         target = np.zeros(self.n)
@@ -460,7 +472,10 @@ class Belief:
         self.observe(observation)
         if OFFENCE == "filter":
             if turn > 0:
-                self.predict()
+                # One transition per round since our last decision: exactly one in
+                # normal play, more only if turns were answered by the fallback.
+                for _ in range(min(20, max(1, (turn - self.last_turn) // 2))):
+                    self.predict()
         else:
             self.density(turn)
         self.prior = {length: self.model_weight @ weights for length, weights in self.p.items() if self.counts[length]}

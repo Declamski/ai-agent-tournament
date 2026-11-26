@@ -1,0 +1,5 @@
+PASS             Battleship  Constraints over hidden ship positions  all placements found on 4 constraint sets
+PASS             Battleship  Bayesian update from noisy sonar        Bayes update exact on 3 cases
+PASS             Battleship  Transition model / belief prediction    belief correctly propagated through the transition model
+
+3/3 requirements pass.
