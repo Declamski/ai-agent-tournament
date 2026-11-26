@@ -25,7 +25,13 @@ Structure
      - a Longest Road race: roads that extend our longest trail to take the
        bonus (or close in on the rival's) are scored as a 2-VP build.
 
-The whole game shares a 5-second clock, so there is no search, only cheap
+   On top of that, a learned position value V(s) = sigmoid(w . phi(s)) (linear
+   function approximation, weights fitted offline by train_value_catan.py) gives
+   one step of lookahead for build, buy, trade and END_TURN choices: each is
+   applied to our side of the position and its change in V is blended into the
+   hand-tuned score.
+
+The whole game shares a 5-second clock, so there is no deep search, only cheap
 arithmetic over the 54 nodes.
 """
 import random
@@ -735,6 +741,134 @@ def _best(observation, P, use_q):
     return max(observation["actions"], key=lambda a: (scores[a["id"]], -a["id"]))["id"]
 
 
+
+# ---------------------------------------------------------------------------------
+# Learned position value (linear function approximation)
+# ---------------------------------------------------------------------------------
+# V(s) = sigmoid(w . phi(s)) estimates our chance of winning from a position. The
+# weights were fitted offline by logistic regression on self-play positions,
+# labelled with who went on to win (train_value_catan.py). act uses V for one step of
+# lookahead: each build, buy, trade or END_TURN is applied to our own side of the
+# position (a small forward model: costs, pieces, VP, road length) and scored by
+# V of the result.
+
+VALUE_FEATURES = ("bias", "vp", "opp_vp", "vp_gap", "prod_WOOD", "prod_BRICK", "prod_SHEEP", "prod_WHEAT",
+                  "prod_ORE", "prod_types", "opp_prod", "hand_WOOD", "hand_BRICK", "hand_SHEEP", "hand_WHEAT",
+                  "hand_ORE", "over7", "city_ready", "settle_ready", "dev_cards", "knight_gap", "army",
+                  "road_gap", "road_bonus", "spot_ready", "settlements", "cities", "opp_dev_cards", "ports")
+# ---- BEGIN VALUE WEIGHTS (rewritten by train_value_catan.py) ----
+VALUE_W = (-0.8999, 0.1459, -0.2719, 0.4178, 0.1170, 0.1306, 0.1591, 0.2258, 0.1030, 0.1529, -0.4335, 0.0706, 0.0746, 0.0991, 0.1704, 0.1154, 0.1243, 0.3801, 0.6700, 0.2904, 0.2983, -0.6329, 0.2345, -0.7699, 0.0433, 0.2911, 0.5312, -0.5900, 0.1794)
+# ---- END VALUE WEIGHTS ----
+
+
+def value_features(observation, me=None):
+    """phi(s): position features from our point of view. `me` overrides
+    observation["me"] (used for the after-state of a hypothetical action)."""
+    board = _board(observation)
+    me = me or observation["me"]
+    opp = observation["opponent"]
+    robber = tuple(observation["robber_tile"])
+    prod = _production(board, me, robber)
+    opp_prod = _production(board, opp, robber)
+    hand = me["resources"]
+    knights = me["played_development_cards"].get("KNIGHT", 0)
+    opp_knights = opp["played_development_cards"].get("KNIGHT", 0)
+    mine = set(me["settlements"]) | set(me["cities"])
+    theirs = set(opp["settlements"]) | set(opp["cities"])
+    road_nodes = {n for e in me["roads"] for n in e}
+    spots = _free_spots(board, mine, theirs) & road_nodes
+    ports = sum(1 for n in mine if n in board["ports"])
+    vp = me["victory_points"]
+    opp_vp = opp["visible_victory_points"]
+    return [
+        1.0, vp, opp_vp, vp - opp_vp,
+        prod["WOOD"] / 5, prod["BRICK"] / 5, prod["SHEEP"] / 5, prod["WHEAT"] / 5, prod["ORE"] / 5,
+        sum(1 for r in RESOURCES if prod[r] > 0), sum(opp_prod.values()) / 10,
+        min(hand["WOOD"], 4) / 2, min(hand["BRICK"], 4) / 2, min(hand["SHEEP"], 4) / 2,
+        min(hand["WHEAT"], 4) / 2, min(hand["ORE"], 4) / 2,
+        1.0 if sum(hand.values()) > 7 else 0.0,
+        1.0 if _deficit(COSTS["CITY"], hand) == 0 and me["settlements"] else 0.0,
+        1.0 if _deficit(COSTS["SETTLEMENT"], hand) == 0 and spots else 0.0,
+        sum(me["development_cards_in_hand"].values()) if "development_cards_in_hand" in me else me["development_cards"],
+        knights - opp_knights, 1.0 if me["has_largest_army"] else -1.0 if opp["has_largest_army"] else 0.0,
+        me["longest_road_length"] - opp["longest_road_length"],
+        1.0 if me["has_longest_road"] else -1.0 if opp["has_longest_road"] else 0.0,
+        min(len(spots), 3), len(me["settlements"]), len(me["cities"]), opp["development_cards"], ports,
+    ]
+
+
+def position_value(observation, me=None):
+    """V(s) in [0, 1]: estimated chance of winning from this position."""
+    import math
+    z = sum(w * x for w, x in zip(VALUE_W, value_features(observation, me)))
+    return 1.0 / (1.0 + math.exp(-max(-30.0, min(30.0, z))))
+
+
+VALUE_LOOKAHEAD = True
+VALUE_BLEND = 0.3
+_KEEP_HEURISTIC = ("ROLL", "PLAY_KNIGHT_CARD", "PLAY_YEAR_OF_PLENTY", "PLAY_MONOPOLY", "PLAY_ROAD_BUILDING")
+
+
+def _value_choice(observation, scores):
+    """One step of lookahead with the learned V, for build, buy, trade and END_TURN
+    choices. Returns None when the heuristic's own pick should stand."""
+    if VALUE_W is None or observation["phase"] != "play_turn":
+        return None
+    actions = observation["actions"]
+    top = max(actions, key=lambda a: (scores[a["id"]], -a["id"]))
+    if top["type"] in _KEEP_HEURISTIC or scores[top["id"]] >= 1000:
+        return None
+    now = position_value(observation)
+    best, best_v = None, None
+    for a in actions:
+        after = _after(observation, a)
+        v = scores[a["id"]]
+        if after is not None:
+            v += VALUE_BLEND * 100.0 * (position_value(observation, after) - now)
+        if best_v is None or v > best_v + 1e-12:
+            best, best_v = a["id"], v
+    return best
+
+
+def _after(observation, action):
+    """Our side of the position after `action`, or None if the forward model does
+    not cover it. Only our own pieces, hand and VP change."""
+    me = observation["me"]
+    kind = action["type"]
+    new = dict(me)
+    hand = dict(me["resources"])
+    if kind == "BUILD_SETTLEMENT":
+        cost = COSTS["SETTLEMENT"]
+        new["settlements"] = me["settlements"] + [action["node"]]
+        new["victory_points"] = me["victory_points"] + 1
+    elif kind == "BUILD_CITY":
+        cost = COSTS["CITY"]
+        new["settlements"] = [n for n in me["settlements"] if n != action["node"]]
+        new["cities"] = me["cities"] + [action["node"]]
+        new["victory_points"] = me["victory_points"] + 1
+    elif kind == "BUILD_ROAD":
+        cost = COSTS["ROAD"]
+        new["roads"] = me["roads"] + [list(action["edge"])]
+        _, theirs = _occupied(observation)
+        new["longest_road_length"] = max(me["longest_road_length"],
+                                         _longest_road([tuple(e) for e in new["roads"]], theirs))
+    elif kind == "BUY_DEVELOPMENT_CARD":
+        cost = COSTS["DEVELOPMENT_CARD"]
+        cards = dict(me["development_cards_in_hand"])
+        cards["KNIGHT"] = cards.get("KNIGHT", 0) + 1  # stands for "one more card"
+        new["development_cards_in_hand"] = cards
+    elif kind == "MARITIME_TRADE":
+        cost = {action["give"]: action["give_count"]}
+        hand[action["receive"]] += 1
+    elif kind == "END_TURN":
+        cost = {}
+    else:
+        return None
+    for r, n in cost.items():
+        hand[r] -= n
+    new["resources"] = hand
+    return new
+
 # ---------------------------------------------------------------------------------
 # Entry point and required functions
 # ---------------------------------------------------------------------------------
@@ -746,6 +880,13 @@ def act(observation):
     remaining = observation.get("time_remaining_s")
     if remaining is not None and remaining < 0.2:
         return {"action": actions[0]["id"]}
+    try:
+        if VALUE_LOOKAHEAD:
+            choice = _value_choice(observation, _scores(observation, ADVANCED_PARAMS, True))
+            if choice in legal:
+                return {"action": choice}
+    except Exception:
+        pass
     try:
         choice = _best(observation, ADVANCED_PARAMS, True)
         if choice in legal:
