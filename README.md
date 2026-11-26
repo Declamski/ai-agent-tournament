@@ -71,10 +71,10 @@ different insertion orders, and applies 2-opt order refinement before rebuilding
 the route.
 
 On the published training instance, one representative run improved its first
-valid route from 18,149 km to 15,697 km, submitting five valid improvements and
+valid route from 13,765 km to 13,599 km, submitting four valid improvements and
 zero invalid routes. In the professor harness, the final route beat both supplied
-examples: 15,697 km versus 16,202 km against `demo_a`, and 15,697 km versus
-21,233 km against `demo_b`.
+examples: 13,599 km versus 17,490 km against `demo_a`, and 13,599 km versus
+21,265 km against `demo_b`.
 
 ### Verification
 
