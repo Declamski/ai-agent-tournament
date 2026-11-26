@@ -34,6 +34,7 @@ Reusing a seed reproduces the game.
 .venv/bin/python -B scripts/audit_battleship_resources.py battleship_agent.py --games 100   # time and memory
 scripts/audit_battleship_official.sh .venv/bin/python battleship_agent.py 2                # 28 official-judge games, exit 1 on any incident
 scripts/colab_check.sh 0.5                                                                 # Docker: Linux, Python 3.12, half a CPU, memory limit on
+PLATFORM=linux/amd64 MEMORY=12.7g scripts/colab_check.sh 2                                # Docker: Colab profile (x86, 2 vCPUs, 12.7 GB)
 ```
 
 ## Strategy experiments
