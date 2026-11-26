@@ -258,15 +258,11 @@ With more time we would add a transposition table with Zobrist hashing and
 pawn-structure terms, and tune the evaluation weights by playing many games
 against earlier versions.
 
-<<<<<<< HEAD
 ### Use of generative AI
 
 We used Claude (Anthropic), through Claude Code, to help write the chess agent,
 the baseline and this section, and to run the tests. The team reviewed the code
 and can explain every algorithm in it.
-=======
-Generative AI was used to assist with implementing and documenting the chess
-agent. The team reviewed the algorithms and can explain the code and results.
 
 ## Battleship
 
@@ -366,4 +362,3 @@ All pass.
 - With more time we would model purposeful rival movement and learn a rival's style across the moves of a game.
 
 Generative AI (Claude, and GPT models through Codex and Cursor) was used to help build the experiment harness and candidate agents, and to run and summarise experiments. The team reviewed the results, re-ran the key checks and can explain every algorithm.
->>>>>>> origin/main
