@@ -1,4 +1,4 @@
-# Hand-in check on Colab (2026-11-26)
+# Final Colab test (2026-11-26)
 
 The hand-in zip, `Team_XX.zip`, was tested on Google Colab, the reference machine, and on a local machine. Both runs used the judge from this repo.
 
