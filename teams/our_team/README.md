@@ -70,7 +70,7 @@ Every answer passes through a safety layer:
 - Free ships are modelled independently per length, so correlations between ships are only approximated. Whole-fleet particle filtering did not help within our time budget.
 - The transition model assumes uniform moves. A rival that moves its ships in a purposeful way is matched only roughly, by the closest `q` mixture.
 - Our tests used a broad set of opponents we wrote ourselves. Real teams may hunt in ways we did not try.
-- We use only a small fraction of the clock. A deeper search (planning several shots ahead, or many more fleet samples) is the main untested idea.
+- We use only a small fraction of the clock. Giving the same filter more compute (9 movement hypotheses, 4× wider hit beam) did not help (47.8% head-to-head), nor did whole-fleet sampling or lookahead targeting, so the remaining gains are more likely in modelling how real rivals move and hunt than in more search.
 
 ## Use of generative AI
 
