@@ -1,8 +1,9 @@
 """Battleship agent. Team: our_team
 
 Offence: belief filter over enemy ship placements with an explicit transition model,
-run under several movement-rate hypotheses (q) that are Bayes-weighted by how well
-each predicted our observed shot results. Sonar is used only when the hunt map is flat.
+run under several movement-rate hypotheses (q) and two placement priors (uniform, and
+an edge-heavy one for rivals that hug the border), all Bayes-weighted by how well each
+predicted our observed shot results. Sonar is used only when the hunt map is flat.
 Defence: anti-density placement (lowest standard density exposure of 48 sampled
 legal fleets). Until first damage, step toward cells that a miss-trusting density
 shooter has probably already fired at (swept_move); after damage, move the ship
@@ -172,12 +173,19 @@ class Belief:
         self.n = size * size
         self.counts = Counter({2: 1, 3: 2, 4: 1, 5: 1})
         self.geom = {length: Geometry(size, length) for length in self.counts}
-        self.model_weight = np.full(len(Q_VALUES), 1.0 / len(Q_VALUES))
+        half = len(Q_VALUES) // 2
+        self.model_weight = np.r_[
+            np.full(half, (1 - EDGE_PRIOR_WEIGHT) / half), np.full(half, EDGE_PRIOR_WEIGHT / half)
+        ]
         self.q = np.asarray(Q_VALUES)[:, None]
-        self.p = {
-            length: np.pad(np.full((len(self.q), len(geom.entries)), 1.0 / len(geom.entries)), ((0, 0), (0, 1)))
-            for length, geom in self.geom.items()
-        }
+        self.p = {}
+        for length, geom in self.geom.items():
+            uniform = np.full(len(geom.entries), 1.0 / len(geom.entries))
+            edge = np.exp(-EDGE_PRIOR_STRENGTH * np.array(
+                [sum(edge_distance(c, size) for c in entry[3]) / length for entry in geom.entries]))
+            edge /= edge.sum()
+            rows = np.array([uniform] * half + [edge] * half)
+            self.p[length] = np.pad(rows, ((0, 0), (0, 1)))
         self.legal = {}
         self.inbound = {}
         self.degree = {}
@@ -701,7 +709,11 @@ PLACEMENT = 'anti_density'
 MOVEMENT = 'damage_away'
 DEFENCE_MIX = ()
 DEFENCE_WEIGHTS = ()
-Q_VALUES = (0.0, 0.1, 0.3, 0.6, 1.0)
+Q_VALUES = (0.0, 0.1, 0.3, 0.6, 1.0) * 2
+# Models 0-4 use a uniform placement prior and models 5-9 an edge-heavy one (cells weighted
+# exp(-strength * mean edge distance)); the edge models start with 20% of the weight.
+EDGE_PRIOR_STRENGTH = 1.5
+EDGE_PRIOR_WEIGHT = 0.2
 SONAR = 'flat'
 EDGE_BIAS = 0.0
 
