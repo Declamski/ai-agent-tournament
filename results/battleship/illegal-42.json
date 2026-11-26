@@ -1,0 +1,47 @@
+{
+  "game": "battleship",
+  "winner": "B",
+  "reason": "illegal_action",
+  "score": {
+    "A": "0 hits, 0 sunk",
+    "B": "0 hits, 0 sunk"
+  },
+  "incidents": [
+    {
+      "side": "A",
+      "kind": "illegal_action",
+      "detail": "shot [10, 0] is outside the board"
+    }
+  ],
+  "seed": 1202184214,
+  "duration_s": 0.07,
+  "details": {
+    "first_player": "A",
+    "turns": 0,
+    "events": [],
+    "frames": [
+      {
+        "a": ".S.........S.................................SSSSS........S.S.......S.SSSS....S.S.......S...........",
+        "b": ".S......S..S......S..S......S..S........................S.S....SS.S.S.......S.S.......S.........S...",
+        "text": "Fleets placed"
+      }
+    ],
+    "clock_left_s": {
+      "A": 5.0,
+      "B": 5.0
+    }
+  },
+  "points": {
+    "B": 1.0,
+    "A": 0.0
+  },
+  "names": {
+    "A": "illegal",
+    "B": "demo_a"
+  },
+  "match_seed": 42,
+  "logs": {
+    "A": "fixture: returning an out-of-bounds shot\n",
+    "B": ""
+  }
+}

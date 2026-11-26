@@ -1,0 +1,118 @@
+edge_counter vs baseline · 400 games
+edge_counter vs edge_heavy · 400 games
+edge_counter vs uniform · 400 games
+edge_counter vs spread · 400 games
+edge_counter vs anti_density · 400 games
+edge_counter vs mix_edge · 400 games
+edge_counter vs mix_open · 400 games
+edge_counter vs evasive · 400 games
+edge_counter vs drift · 400 games
+edge_counter vs damage_away · 400 games
+edge_counter vs nonadjacent · 400 games
+edge_counter vs hunt_risk · 400 games
+edge_counter vs keep_edge · 400 games
+edge_counter vs anti_damage_away · 400 games
+edge_counter vs heavy_damage_away · 400 games
+perimeter_first vs baseline · 400 games
+perimeter_first vs edge_heavy · 400 games
+perimeter_first vs uniform · 400 games
+perimeter_first vs spread · 400 games
+perimeter_first vs anti_density · 400 games
+perimeter_first vs mix_edge · 400 games
+perimeter_first vs mix_open · 400 games
+perimeter_first vs evasive · 400 games
+perimeter_first vs drift · 400 games
+perimeter_first vs damage_away · 400 games
+perimeter_first vs nonadjacent · 400 games
+perimeter_first vs hunt_risk · 400 games
+perimeter_first vs keep_edge · 400 games
+perimeter_first vs anti_damage_away · 400 games
+perimeter_first vs heavy_damage_away · 400 games
+center_first vs baseline · 400 games
+center_first vs edge_heavy · 400 games
+center_first vs uniform · 400 games
+center_first vs spread · 400 games
+center_first vs anti_density · 400 games
+center_first vs mix_edge · 400 games
+center_first vs mix_open · 400 games
+center_first vs evasive · 400 games
+center_first vs drift · 400 games
+center_first vs damage_away · 400 games
+center_first vs nonadjacent · 400 games
+center_first vs hunt_risk · 400 games
+center_first vs keep_edge · 400 games
+center_first vs anti_damage_away · 400 games
+center_first vs heavy_damage_away · 400 games
+checkerboard vs baseline · 400 games
+checkerboard vs edge_heavy · 400 games
+checkerboard vs uniform · 400 games
+checkerboard vs spread · 400 games
+checkerboard vs anti_density · 400 games
+checkerboard vs mix_edge · 400 games
+checkerboard vs mix_open · 400 games
+checkerboard vs evasive · 400 games
+checkerboard vs drift · 400 games
+checkerboard vs damage_away · 400 games
+checkerboard vs nonadjacent · 400 games
+checkerboard vs hunt_risk · 400 games
+checkerboard vs keep_edge · 400 games
+checkerboard vs anti_damage_away · 400 games
+checkerboard vs heavy_damage_away · 400 games
+density_static vs baseline · 400 games
+density_static vs edge_heavy · 400 games
+density_static vs uniform · 400 games
+density_static vs spread · 400 games
+density_static vs anti_density · 400 games
+density_static vs mix_edge · 400 games
+density_static vs mix_open · 400 games
+density_static vs evasive · 400 games
+density_static vs drift · 400 games
+density_static vs damage_away · 400 games
+density_static vs nonadjacent · 400 games
+density_static vs hunt_risk · 400 games
+density_static vs keep_edge · 400 games
+density_static vs anti_damage_away · 400 games
+density_static vs heavy_damage_away · 400 games
+adaptive vs baseline · 400 games
+adaptive vs edge_heavy · 400 games
+adaptive vs uniform · 400 games
+adaptive vs spread · 400 games
+adaptive vs anti_density · 400 games
+adaptive vs mix_edge · 400 games
+adaptive vs mix_open · 400 games
+adaptive vs evasive · 400 games
+adaptive vs drift · 400 games
+adaptive vs damage_away · 400 games
+adaptive vs nonadjacent · 400 games
+adaptive vs hunt_risk · 400 games
+adaptive vs keep_edge · 400 games
+adaptive vs anti_damage_away · 400 games
+adaptive vs heavy_damage_away · 400 games
+inward_hunter vs baseline · 400 games
+inward_hunter vs edge_heavy · 400 games
+inward_hunter vs uniform · 400 games
+inward_hunter vs spread · 400 games
+inward_hunter vs anti_density · 400 games
+inward_hunter vs mix_edge · 400 games
+inward_hunter vs mix_open · 400 games
+inward_hunter vs evasive · 400 games
+inward_hunter vs drift · 400 games
+inward_hunter vs damage_away · 400 games
+inward_hunter vs nonadjacent · 400 games
+inward_hunter vs hunt_risk · 400 games
+inward_hunter vs keep_edge · 400 games
+inward_hunter vs anti_damage_away · 400 games
+inward_hunter vs heavy_damage_away · 400 games
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/javiercruz/.t3/worktrees/ai-agent-tournament/t3-6c0dca46-db208f30a6046e05/lab/battleship/exp_defence/run.py", line 236, in <module>
+    main()
+  File "/Users/javiercruz/.t3/worktrees/ai-agent-tournament/t3-6c0dca46-db208f30a6046e05/lab/battleship/exp_defence/run.py", line 216, in main
+    screen, _ = run(args.output, "screen", opponents | probes, product(opponents, probes), 400, 731_000, args.workers)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/javiercruz/.t3/worktrees/ai-agent-tournament/t3-6c0dca46-db208f30a6046e05/lab/battleship/exp_defence/run.py", line 137, in run
+    verify_runs(data)
+  File "/Users/javiercruz/.t3/worktrees/ai-agent-tournament/t3-6c0dca46-db208f30a6046e05/lab/battleship/exp_defence/run.py", line 123, in verify_runs
+    raise RuntimeError(f"{name}, pairing {pair['a']} vs {pair['b']}: {pair[name]['incidents']}")
+RuntimeError: adaptive, pairing adaptive vs heavy_damage_away: {'timeout': 11}

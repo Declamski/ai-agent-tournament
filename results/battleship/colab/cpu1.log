@@ -1,0 +1,61 @@
+python 3.12.16 numpy 2.5.5 cpus=1
+demo_a                   seed 770000 side A win=True  clock_left=4.98s reason=fleet_destroyed wall=0.1s
+demo_a                   seed 770001 side B win=True  clock_left=4.98s reason=fleet_destroyed wall=0.1s
+demo_a                   seed 770002 side A win=True  clock_left=4.97s reason=fleet_destroyed wall=0.1s
+demo_a                   seed 770003 side B win=True  clock_left=4.98s reason=fleet_destroyed wall=0.1s
+demo_a                   seed 770004 side A win=True  clock_left=4.98s reason=fleet_destroyed wall=0.1s
+demo_a                   seed 770005 side B win=True  clock_left=4.96s reason=fleet_destroyed wall=0.1s
+demo_a                   seed 770006 side A win=True  clock_left=4.98s reason=fleet_destroyed wall=0.1s
+demo_a                   seed 770007 side B win=True  clock_left=4.96s reason=fleet_destroyed wall=0.2s
+demo_a                   seed 770008 side A win=True  clock_left=4.94s reason=fleet_destroyed wall=0.2s
+demo_a                   seed 770009 side B win=True  clock_left=4.98s reason=fleet_destroyed wall=0.1s
+lab_best                 seed 770000 side A win=False clock_left=4.97s reason=fleet_destroyed wall=0.2s
+lab_best                 seed 770001 side B win=False clock_left=4.97s reason=fleet_destroyed wall=0.2s
+lab_best                 seed 770002 side A win=False clock_left=4.96s reason=fleet_destroyed wall=0.2s
+lab_best                 seed 770003 side B win=True  clock_left=4.97s reason=fleet_destroyed wall=0.2s
+lab_best                 seed 770004 side A win=True  clock_left=4.98s reason=fleet_destroyed wall=0.2s
+lab_best                 seed 770005 side B win=True  clock_left=4.97s reason=fleet_destroyed wall=0.2s
+lab_best                 seed 770006 side A win=True  clock_left=4.98s reason=fleet_destroyed wall=0.2s
+lab_best                 seed 770007 side B win=True  clock_left=4.97s reason=fleet_destroyed wall=0.2s
+lab_best                 seed 770008 side A win=True  clock_left=4.97s reason=fleet_destroyed wall=0.2s
+lab_best                 seed 770009 side B win=True  clock_left=4.96s reason=fleet_destroyed wall=0.2s
+edge_counter             seed 770000 side A win=True  clock_left=4.97s reason=fleet_destroyed wall=0.2s
+edge_counter             seed 770001 side B win=True  clock_left=4.97s reason=fleet_destroyed wall=0.2s
+edge_counter             seed 770002 side A win=True  clock_left=4.97s reason=fleet_destroyed wall=0.2s
+edge_counter             seed 770003 side B win=False clock_left=4.97s reason=fleet_destroyed wall=0.2s
+edge_counter             seed 770004 side A win=True  clock_left=4.97s reason=fleet_destroyed wall=0.2s
+edge_counter             seed 770005 side B win=True  clock_left=4.97s reason=fleet_destroyed wall=0.2s
+edge_counter             seed 770006 side A win=True  clock_left=4.97s reason=fleet_destroyed wall=0.2s
+edge_counter             seed 770007 side B win=True  clock_left=4.97s reason=fleet_destroyed wall=0.2s
+edge_counter             seed 770008 side A win=False clock_left=4.98s reason=fleet_destroyed wall=0.2s
+edge_counter             seed 770009 side B win=True  clock_left=4.97s reason=fleet_destroyed wall=0.2s
+density_static           seed 770000 side A win=True  clock_left=4.97s reason=fleet_destroyed wall=0.2s
+density_static           seed 770001 side B win=True  clock_left=4.98s reason=fleet_destroyed wall=0.1s
+density_static           seed 770002 side A win=True  clock_left=4.98s reason=fleet_destroyed wall=0.1s
+density_static           seed 770003 side B win=True  clock_left=4.98s reason=fleet_destroyed wall=0.1s
+density_static           seed 770004 side A win=True  clock_left=4.97s reason=fleet_destroyed wall=0.2s
+density_static           seed 770005 side B win=True  clock_left=4.97s reason=fleet_destroyed wall=0.2s
+density_static           seed 770006 side A win=True  clock_left=4.97s reason=fleet_destroyed wall=0.2s
+density_static           seed 770007 side B win=True  clock_left=4.98s reason=fleet_destroyed wall=0.2s
+density_static           seed 770008 side A win=True  clock_left=4.96s reason=fleet_destroyed wall=0.2s
+density_static           seed 770009 side B win=True  clock_left=4.97s reason=fleet_destroyed wall=0.2s
+always_moving            seed 770000 side A win=True  clock_left=4.97s reason=fleet_destroyed wall=0.1s
+always_moving            seed 770001 side B win=True  clock_left=4.98s reason=fleet_destroyed wall=0.1s
+always_moving            seed 770002 side A win=True  clock_left=4.98s reason=fleet_destroyed wall=0.1s
+always_moving            seed 770003 side B win=False clock_left=4.98s reason=fleet_destroyed wall=0.1s
+always_moving            seed 770004 side A win=True  clock_left=4.98s reason=fleet_destroyed wall=0.1s
+always_moving            seed 770005 side B win=True  clock_left=4.97s reason=fleet_destroyed wall=0.1s
+always_moving            seed 770006 side A win=True  clock_left=4.97s reason=fleet_destroyed wall=0.1s
+always_moving            seed 770007 side B win=True  clock_left=4.97s reason=fleet_destroyed wall=0.1s
+always_moving            seed 770008 side A win=True  clock_left=4.96s reason=fleet_destroyed wall=0.1s
+always_moving            seed 770009 side B win=True  clock_left=4.98s reason=fleet_destroyed wall=0.1s
+
+SUMMARY
+  demo_a                   wins 10/10  min clock left 4.94s
+  lab_best                 wins 7/10  min clock left 4.96s
+  edge_counter             wins 8/10  min clock left 4.97s
+  density_static           wins 10/10  min clock left 4.96s
+  always_moving            wins 9/10  min clock left 4.96s
+  clock used per game: median 0.03s  max 0.06s of 5.00s
+  incidents attributed to our agent: 0
+  none

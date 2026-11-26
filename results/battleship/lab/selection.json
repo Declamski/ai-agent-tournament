@@ -1,0 +1,67 @@
+{
+  "offence_rank": [
+    "filter_adaptive_sonar_flat",
+    "filter_adaptive_sonar_early",
+    "filter_adaptive",
+    "density_decay",
+    "filter_fixed_sonar_flat",
+    "filter_fixed_sonar_early",
+    "filter_fixed",
+    "density_static",
+    "hunt_target_checkerboard",
+    "demo_a",
+    "demo_b",
+    "random"
+  ],
+  "sensitivity_rank": [
+    "filter_q000",
+    "filter_q005",
+    "filter_q010",
+    "filter_q025",
+    "filter_q060",
+    "filter_q100"
+  ],
+  "defence_rank": [
+    "probe_edge_only_always",
+    "probe_edge_only_evasive",
+    "probe_edge_only_random25",
+    "probe_edge_heavy_always",
+    "probe_edge_heavy_evasive",
+    "probe_clustered_evasive",
+    "probe_center_avoiding_evasive",
+    "probe_spread_out_evasive",
+    "probe_spread_out_always",
+    "probe_uniform_evasive",
+    "probe_judge_evasive",
+    "probe_center_avoiding_always",
+    "probe_edge_heavy_random25",
+    "probe_judge_always",
+    "probe_center_avoiding_random25",
+    "probe_uniform_always",
+    "probe_spread_out_random25",
+    "probe_clustered_always",
+    "probe_uniform_random25",
+    "probe_judge_random25",
+    "probe_clustered_random25",
+    "probe_edge_only_never",
+    "probe_edge_heavy_never",
+    "probe_spread_out_never",
+    "probe_center_avoiding_never",
+    "probe_judge_never",
+    "probe_uniform_never",
+    "probe_clustered_never"
+  ],
+  "candidate_names": [
+    "lab_best",
+    "lab_runner_up",
+    "lab_baseline",
+    "lab_alternative",
+    "lab_edge_heavy",
+    "lab_mixed"
+  ],
+  "mixed_placements": [
+    "edge_only",
+    "edge_heavy",
+    "spread_out"
+  ]
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "seed": 42,
+    "agents": [
+      "demo_a",
+      "demo_b"
+    ],
+    "turns": 137,
+    "differences": []
+  },
+  {
+    "seed": 43,
+    "agents": [
+      "demo_b",
+      "demo_a"
+    ],
+    "turns": 134,
+    "differences": []
+  },
+  {
+    "seed": 44,
+    "agents": [
+      "demo_a",
+      "demo_b"
+    ],
+    "turns": 186,
+    "differences": []
+  },
+  {
+    "seed": 45,
+    "agents": [
+      "demo_b",
+      "demo_a"
+    ],
+    "turns": 134,
+    "differences": []
+  },
+  {
+    "seed": 46,
+    "agents": [
+      "demo_a",
+      "demo_b"
+    ],
+    "turns": 123,
+    "differences": []
+  },
+  {
+    "seed": 47,
+    "agents": [
+      "demo_b",
+      "demo_a"
+    ],
+    "turns": 126,
+    "differences": []
+  },
+  {
+    "seed": 48,
+    "agents": [
+      "demo_a",
+      "demo_b"
+    ],
+    "turns": 179,
+    "differences": []
+  },
+  {
+    "seed": 49,
+    "agents": [
+      "demo_b",
+      "demo_a"
+    ],
+    "turns": 147,
+    "differences": []
+  },
+  {
+    "seed": 50,
+    "agents": [
+      "demo_a",
+      "demo_b"
+    ],
+    "turns": 103,
+    "differences": []
+  },
+  {
+    "seed": 51,
+    "agents": [
+      "demo_b",
+      "demo_a"
+    ],
+    "turns": 144,
+    "differences": []
+  }
+]

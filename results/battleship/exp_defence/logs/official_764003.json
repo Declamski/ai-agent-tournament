@@ -1,0 +1,1773 @@
+{
+  "game": "battleship",
+  "winner": "A",
+  "reason": "fleet_destroyed",
+  "score": {
+    "A": "17 hits, 5 sunk",
+    "B": "9 hits, 2 sunk"
+  },
+  "incidents": [],
+  "seed": 731739391,
+  "duration_s": 0.29,
+  "details": {
+    "first_player": "B",
+    "turns": 102,
+    "events": [
+      {
+        "side": "B",
+        "move": null,
+        "turn": 1,
+        "target": [
+          2,
+          6
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "carrier",
+          "direction": "W"
+        },
+        "turn": 2,
+        "target": [
+          5,
+          4
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": {
+          "ship": "destroyer",
+          "direction": "E"
+        },
+        "turn": 3,
+        "target": [
+          6,
+          9
+        ],
+        "result": "HIT"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "battleship",
+          "direction": "N"
+        },
+        "turn": 4,
+        "target": [
+          3,
+          5
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 5,
+        "target": [
+          7,
+          9
+        ],
+        "result": "HIT"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "submarine",
+          "direction": "E"
+        },
+        "turn": 6,
+        "target": [
+          6,
+          6
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": {
+          "ship": "destroyer",
+          "direction": "W"
+        },
+        "turn": 7,
+        "target": [
+          8,
+          9
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "battleship",
+          "direction": "W"
+        },
+        "turn": 8,
+        "target": [
+          4,
+          2
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": {
+          "ship": "submarine",
+          "direction": "W"
+        },
+        "turn": 9,
+        "target": [
+          7,
+          8
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "submarine",
+          "direction": "S"
+        },
+        "turn": 10,
+        "target": [
+          4,
+          7
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 11,
+        "target": [
+          5,
+          9
+        ],
+        "result": "SUNK",
+        "sunk_length": 3
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "E"
+        },
+        "turn": 12,
+        "target": [
+          7,
+          3
+        ],
+        "result": "HIT"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 13,
+        "target": [
+          4,
+          9
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "submarine",
+          "direction": "E"
+        },
+        "turn": 14,
+        "target": [
+          7,
+          4
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 15,
+        "target": [
+          5,
+          8
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "submarine",
+          "direction": "W"
+        },
+        "turn": 16,
+        "target": [
+          6,
+          3
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 17,
+        "target": [
+          6,
+          8
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "battleship",
+          "direction": "W"
+        },
+        "turn": 18,
+        "target": [
+          7,
+          2
+        ],
+        "result": "HIT"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 19,
+        "target": [
+          4,
+          7
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "S"
+        },
+        "turn": 20,
+        "target": [
+          7,
+          1
+        ],
+        "result": "SUNK",
+        "sunk_length": 3
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 21,
+        "target": [
+          3,
+          8
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "battleship",
+          "direction": "N"
+        },
+        "turn": 22,
+        "target": [
+          1,
+          4
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": {
+          "ship": "destroyer",
+          "direction": "S"
+        },
+        "turn": 23,
+        "target": [
+          7,
+          0
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "battleship",
+          "direction": "W"
+        },
+        "turn": 24,
+        "target": [
+          8,
+          5
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 25,
+        "target": [
+          2,
+          1
+        ],
+        "result": "HIT"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "N"
+        },
+        "turn": 26,
+        "center": [
+          3,
+          7
+        ],
+        "reading": 0,
+        "true_count": 0
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 27,
+        "target": [
+          2,
+          0
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "E"
+        },
+        "turn": 28,
+        "center": [
+          3,
+          1
+        ],
+        "reading": 3,
+        "true_count": 3
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 29,
+        "target": [
+          3,
+          1
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "E"
+        },
+        "turn": 30,
+        "target": [
+          3,
+          1
+        ],
+        "result": "HIT"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 31,
+        "target": [
+          2,
+          2
+        ],
+        "result": "HIT"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "E"
+        },
+        "turn": 32,
+        "target": [
+          2,
+          1
+        ],
+        "result": "HIT"
+      },
+      {
+        "side": "B",
+        "move": {
+          "ship": "destroyer",
+          "direction": "N"
+        },
+        "turn": 33,
+        "target": [
+          1,
+          1
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "battleship",
+          "direction": "S"
+        },
+        "turn": 34,
+        "target": [
+          4,
+          1
+        ],
+        "result": "HIT"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 35,
+        "target": [
+          1,
+          2
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "E"
+        },
+        "turn": 36,
+        "target": [
+          5,
+          1
+        ],
+        "result": "SUNK",
+        "sunk_length": 4
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 37,
+        "target": [
+          2,
+          3
+        ],
+        "result": "SUNK",
+        "sunk_length": 3
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "carrier",
+          "direction": "E"
+        },
+        "turn": 38,
+        "target": [
+          4,
+          0
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 39,
+        "target": [
+          3,
+          2
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "W"
+        },
+        "turn": 40,
+        "target": [
+          1,
+          3
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": {
+          "ship": "cruiser",
+          "direction": "E"
+        },
+        "turn": 41,
+        "target": [
+          2,
+          4
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "E"
+        },
+        "turn": 42,
+        "target": [
+          9,
+          4
+        ],
+        "result": "HIT"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 43,
+        "target": [
+          3,
+          3
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "E"
+        },
+        "turn": 44,
+        "target": [
+          9,
+          3
+        ],
+        "result": "HIT"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 45,
+        "target": [
+          1,
+          3
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "W"
+        },
+        "turn": 46,
+        "target": [
+          9,
+          2
+        ],
+        "result": "HIT"
+      },
+      {
+        "side": "B",
+        "move": {
+          "ship": "destroyer",
+          "direction": "E"
+        },
+        "turn": 47,
+        "target": [
+          9,
+          8
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "E"
+        },
+        "turn": 48,
+        "target": [
+          9,
+          5
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 49,
+        "target": [
+          8,
+          2
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "carrier",
+          "direction": "S"
+        },
+        "turn": 50,
+        "target": [
+          9,
+          1
+        ],
+        "result": "HIT"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 51,
+        "target": [
+          4,
+          1
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "battleship",
+          "direction": "S"
+        },
+        "turn": 52,
+        "target": [
+          9,
+          0
+        ],
+        "result": "SUNK",
+        "sunk_length": 5
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 53,
+        "target": [
+          1,
+          0
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "battleship",
+          "direction": "N"
+        },
+        "turn": 54,
+        "target": [
+          7,
+          7
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": {
+          "ship": "destroyer",
+          "direction": "S"
+        },
+        "turn": 55,
+        "target": [
+          4,
+          2
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "E"
+        },
+        "turn": 56,
+        "target": [
+          8,
+          8
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 57,
+        "target": [
+          6,
+          5
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "S"
+        },
+        "turn": 58,
+        "target": [
+          3,
+          3
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 59,
+        "target": [
+          7,
+          7
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "battleship",
+          "direction": "S"
+        },
+        "turn": 60,
+        "target": [
+          5,
+          5
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 61,
+        "target": [
+          9,
+          0
+        ],
+        "result": "HIT"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "carrier",
+          "direction": "S"
+        },
+        "turn": 62,
+        "target": [
+          1,
+          7
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": {
+          "ship": "cruiser",
+          "direction": "E"
+        },
+        "turn": 63,
+        "target": [
+          8,
+          0
+        ],
+        "result": "HIT"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "N"
+        },
+        "turn": 64,
+        "target": [
+          5,
+          8
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 65,
+        "target": [
+          9,
+          1
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "W"
+        },
+        "turn": 66,
+        "target": [
+          2,
+          4
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": {
+          "ship": "cruiser",
+          "direction": "E"
+        },
+        "turn": 67,
+        "target": [
+          8,
+          1
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "carrier",
+          "direction": "S"
+        },
+        "turn": 68,
+        "target": [
+          0,
+          2
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 69,
+        "target": [
+          4,
+          8
+        ],
+        "result": "HIT"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "W"
+        },
+        "turn": 70,
+        "target": [
+          8,
+          2
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 71,
+        "target": [
+          9,
+          3
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "E"
+        },
+        "turn": 72,
+        "target": [
+          6,
+          0
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 73,
+        "target": [
+          7,
+          5
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "E"
+        },
+        "turn": 74,
+        "target": [
+          6,
+          9
+        ],
+        "result": "HIT"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 75,
+        "target": [
+          0,
+          5
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "W"
+        },
+        "turn": 76,
+        "target": [
+          7,
+          9
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 77,
+        "target": [
+          7,
+          1
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "W"
+        },
+        "turn": 78,
+        "target": [
+          5,
+          9
+        ],
+        "result": "SUNK",
+        "sunk_length": 2
+      },
+      {
+        "side": "B",
+        "move": {
+          "ship": "cruiser",
+          "direction": "E"
+        },
+        "turn": 79,
+        "target": [
+          9,
+          5
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "E"
+        },
+        "turn": 80,
+        "target": [
+          0,
+          5
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 81,
+        "target": [
+          9,
+          9
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "S"
+        },
+        "turn": 82,
+        "target": [
+          2,
+          9
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 83,
+        "target": [
+          7,
+          6
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "N"
+        },
+        "turn": 84,
+        "target": [
+          1,
+          0
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 85,
+        "target": [
+          0,
+          8
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "E"
+        },
+        "turn": 86,
+        "target": [
+          9,
+          7
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 87,
+        "target": [
+          3,
+          5
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "E"
+        },
+        "turn": 88,
+        "target": [
+          0,
+          8
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": {
+          "ship": "cruiser",
+          "direction": "E"
+        },
+        "turn": 89,
+        "target": [
+          2,
+          8
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "W"
+        },
+        "turn": 90,
+        "target": [
+          7,
+          6
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 91,
+        "target": [
+          0,
+          0
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "W"
+        },
+        "turn": 92,
+        "target": [
+          4,
+          4
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 93,
+        "target": [
+          4,
+          3
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "W"
+        },
+        "turn": 94,
+        "target": [
+          1,
+          2
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 95,
+        "target": [
+          5,
+          7
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "E"
+        },
+        "turn": 96,
+        "target": [
+          2,
+          6
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "B",
+        "move": {
+          "ship": "cruiser",
+          "direction": "W"
+        },
+        "turn": 97,
+        "target": [
+          0,
+          4
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "S"
+        },
+        "turn": 98,
+        "target": [
+          6,
+          5
+        ],
+        "result": "HIT"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 99,
+        "target": [
+          3,
+          9
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "E"
+        },
+        "turn": 100,
+        "target": [
+          6,
+          6
+        ],
+        "result": "HIT"
+      },
+      {
+        "side": "B",
+        "move": null,
+        "turn": 101,
+        "target": [
+          5,
+          5
+        ],
+        "result": "MISS"
+      },
+      {
+        "side": "A",
+        "move": {
+          "ship": "destroyer",
+          "direction": "W"
+        },
+        "turn": 102,
+        "target": [
+          6,
+          4
+        ],
+        "result": "SUNK",
+        "sunk_length": 3
+      }
+    ],
+    "frames": [
+      {
+        "a": "SS........SSS..SSSSS.......................................S...S.....S...S.....S...S.........S......",
+        "b": ".....................S.........S.........S......S..S......S.SSS.........SSS...............SSSSS.....",
+        "text": "Fleets placed"
+      },
+      {
+        "a": "SS........SSS..SSSSS.......................................S...S.....S...S.....S...S.........S......",
+        "b": ".....................S.........S.........S......S..S......S.SSS.........SSS...............SSSSS.....",
+        "text": "Turn 1, demo_a: shot [2, 6]: MISS"
+      },
+      {
+        "a": "SS........SSS.SSSSS........................................S...S.....S...S.....S...S.........S......",
+        "b": ".....................S.........S.........S......S..S......S.SSS.........SSS...............SSSSS.....",
+        "text": "Turn 2, recommended: shot [5, 4]: MISS"
+      },
+      {
+        "a": "SS........SSS.SSSSS........................................S...S.....X...S.....S...S.........S......",
+        "b": ".....................S.........S.........S.......S.S.......SSSS.........SSS...............SSSSS.....",
+        "text": "Turn 3, demo_a: shot [6, 9]: HIT"
+      },
+      {
+        "a": "SS........SSS.SSSSS..................................S.....S...S.....X...S.....S...S................",
+        "b": ".....................S.........S.........S.......S.S.......SSSS.........SSS...............SSSSS.....",
+        "text": "Turn 4, recommended: shot [3, 5]: MISS"
+      },
+      {
+        "a": "SS........SSS.SSSSS..................................S.....S...S.....X...S.....X...S................",
+        "b": ".....................S.........S.........S.......S.S.......SSSS.........SSS...............SSSSS.....",
+        "text": "Turn 5, demo_a: shot [7, 9]: HIT"
+      },
+      {
+        "a": "SS.........SSSSSSSS..................................S.....S...S.....X...S.....X...S................",
+        "b": ".....................S.........S.........S.......S.S.......SSSS.........SSS...............SSSSS.....",
+        "text": "Turn 6, recommended: shot [6, 6]: MISS"
+      },
+      {
+        "a": "SS.........SSSSSSSS..................................S.....S...S.....X...S.....X...S................",
+        "b": ".....................S.........S.........S......S..S......S.SSS.........SSS...............SSSSS.....",
+        "text": "Turn 7, demo_a: shot [8, 9]: MISS"
+      },
+      {
+        "a": "SS.........SSSSSSSS.................................S......S..S......X..S......X..S.................",
+        "b": ".....................S.........S.........S......S..S......S.SSS.........SSS...............SSSSS.....",
+        "text": "Turn 8, recommended: shot [4, 2]: MISS"
+      },
+      {
+        "a": "SS.........SSSSSSSS.................................S......S..S......X..S......X..S.................",
+        "b": ".....................S.........S.........S......S..S......S.SSS........SSS................SSSSS.....",
+        "text": "Turn 9, demo_a: shot [7, 8]: MISS"
+      },
+      {
+        "a": "SS............SSSSS..SSS............................S......S..S......X..S......X..S.................",
+        "b": ".....................S.........S.........S......S..S......S.SSS........SSS................SSSSS.....",
+        "text": "Turn 10, recommended: shot [4, 7]: MISS"
+      },
+      {
+        "a": "SS............SSSSS..SSS............................S......X..S......X..S......X..S.................",
+        "b": ".....................S.........S.........S......S..S......S.SSS........SSS................SSSSS.....",
+        "text": "Turn 11, demo_a: shot [5, 9]: SUNK"
+      },
+      {
+        "a": ".SS...........SSSSS..SSS............................S......X..S......X..S......X..S.................",
+        "b": ".....................S.........S.........S......S..S......S.SSS........SSX................SSSSS.....",
+        "text": "Turn 12, recommended: shot [7, 3]: HIT"
+      },
+      {
+        "a": ".SS...........SSSSS..SSS............................S......X..S......X..S......X..S.................",
+        "b": ".....................S.........S.........S......S..S......S.SSS........SSX................SSSSS.....",
+        "text": "Turn 13, demo_a: shot [4, 9]: MISS"
+      },
+      {
+        "a": ".SS...........SSSSS...SSS...........................S......X..S......X..S......X..S.................",
+        "b": ".....................S.........S.........S......S..S......S.SSS........SSX................SSSSS.....",
+        "text": "Turn 14, recommended: shot [7, 4]: MISS"
+      },
+      {
+        "a": ".SS...........SSSSS...SSS...........................S......X..S......X..S......X..S.................",
+        "b": ".....................S.........S.........S......S..S......S.SSS........SSX................SSSSS.....",
+        "text": "Turn 15, demo_a: shot [5, 8]: MISS"
+      },
+      {
+        "a": ".SS...........SSSSS..SSS............................S......X..S......X..S......X..S.................",
+        "b": ".....................S.........S.........S......S..S......S.SSS........SSX................SSSSS.....",
+        "text": "Turn 16, recommended: shot [6, 3]: MISS"
+      },
+      {
+        "a": ".SS...........SSSSS..SSS............................S......X..S......X..S......X..S.................",
+        "b": ".....................S.........S.........S......S..S......S.SSS........SSX................SSSSS.....",
+        "text": "Turn 17, demo_a: shot [6, 8]: MISS"
+      },
+      {
+        "a": ".SS...........SSSSS..SSS...........................S.......X.S.......X.S.......X.S..................",
+        "b": ".....................S.........S.........S......S..S......S.SSS........SXX................SSSSS.....",
+        "text": "Turn 18, recommended: shot [7, 2]: HIT"
+      },
+      {
+        "a": ".SS...........SSSSS..SSS...........................S.......X.S.......X.S.......X.S..................",
+        "b": ".....................S.........S.........S......S..S......S.SSS........SXX................SSSSS.....",
+        "text": "Turn 19, demo_a: shot [4, 7]: MISS"
+      },
+      {
+        "a": "...........SS.SSSSS..SSS...........................S.......X.S.......X.S.......X.S..................",
+        "b": ".....................S.........S.........S......S..S......S.SSS........XXX................SSSSS.....",
+        "text": "Turn 20, recommended: shot [7, 1]: SUNK"
+      },
+      {
+        "a": "...........SS.SSSSS..SSS...........................S.......X.S.......X.S.......X.S..................",
+        "b": ".....................S.........S.........S......S..S......S.SSS........XXX................SSSSS.....",
+        "text": "Turn 21, demo_a: shot [3, 8]: MISS"
+      },
+      {
+        "a": "...........SS.SSSSS..SSS.................S.........S.......X.S.......X.S.......X....................",
+        "b": ".....................S.........S.........S......S..S......S.SSS........XXX................SSSSS.....",
+        "text": "Turn 22, recommended: shot [1, 4]: MISS"
+      },
+      {
+        "a": "...........SS.SSSSS..SSS.................S.........S.......X.S.......X.S.......X....................",
+        "b": ".....................S.........S.........S.........S......S.SSS.....S..XXX................SSSSS.....",
+        "text": "Turn 23, demo_a: shot [7, 0]: MISS"
+      },
+      {
+        "a": "...........SS.SSSSS..SSS................S.........S........XS........XS........X....................",
+        "b": ".....................S.........S.........S.........S......S.SSS.....S..XXX................SSSSS.....",
+        "text": "Turn 24, recommended: shot [8, 5]: MISS"
+      },
+      {
+        "a": "...........SS.SSSSS..XSS................S.........S........XS........XS........X....................",
+        "b": ".....................S.........S.........S.........S......S.SSS.....S..XXX................SSSSS.....",
+        "text": "Turn 25, demo_a: shot [2, 1]: HIT"
+      },
+      {
+        "a": ".SS...........SSSSS..XSS................S.........S........XS........XS........X....................",
+        "b": ".....................S.........S.........S.........S......S.SSS.....S..XXX................SSSSS.....",
+        "text": "Turn 26, recommended: sonar [3, 7] reads 0"
+      },
+      {
+        "a": ".SS...........SSSSS..XSS................S.........S........XS........XS........X....................",
+        "b": ".....................S.........S.........S.........S......S.SSS.....S..XXX................SSSSS.....",
+        "text": "Turn 27, demo_a: shot [2, 0]: MISS"
+      },
+      {
+        "a": "..SS..........SSSSS..XSS................S.........S........XS........XS........X....................",
+        "b": ".....................S.........S.........S.........S......S.SSS.....S..XXX................SSSSS.....",
+        "text": "Turn 28, recommended: sonar [3, 1] reads 3"
+      },
+      {
+        "a": "..SS..........SSSSS..XSS................S.........S........XS........XS........X....................",
+        "b": ".....................S.........S.........S.........S......S.SSS.....S..XXX................SSSSS.....",
+        "text": "Turn 29, demo_a: shot [3, 1]: MISS"
+      },
+      {
+        "a": "...SS.........SSSSS..XSS................S.........S........XS........XS........X....................",
+        "b": ".....................S.........X.........S.........S......S.SSS.....S..XXX................SSSSS.....",
+        "text": "Turn 30, recommended: shot [3, 1]: HIT"
+      },
+      {
+        "a": "...SS.........SSSSS..XXS................S.........S........XS........XS........X....................",
+        "b": ".....................S.........X.........S.........S......S.SSS.....S..XXX................SSSSS.....",
+        "text": "Turn 31, demo_a: shot [2, 2]: HIT"
+      },
+      {
+        "a": "....SS........SSSSS..XXS................S.........S........XS........XS........X....................",
+        "b": ".....................X.........X.........S.........S......S.SSS.....S..XXX................SSSSS.....",
+        "text": "Turn 32, recommended: shot [2, 1]: HIT"
+      },
+      {
+        "a": "....SS........SSSSS..XXS................S.........S........XS........XS........X....................",
+        "b": ".....................X.........X.........S......S..S......S.SSS........XXX................SSSSS.....",
+        "text": "Turn 33, demo_a: shot [1, 1]: MISS"
+      },
+      {
+        "a": "....SS........SSSSS..XXS..........................S........XS........XS........XS...................",
+        "b": ".....................X.........X.........X......S..S......S.SSS........XXX................SSSSS.....",
+        "text": "Turn 34, recommended: shot [4, 1]: HIT"
+      },
+      {
+        "a": "....SS........SSSSS..XXS..........................S........XS........XS........XS...................",
+        "b": ".....................X.........X.........X......S..S......S.SSS........XXX................SSSSS.....",
+        "text": "Turn 35, demo_a: shot [1, 2]: MISS"
+      },
+      {
+        "a": ".....SS.......SSSSS..XXS..........................S........XS........XS........XS...................",
+        "b": ".....................X.........X.........X......S..X......S.SSS........XXX................SSSSS.....",
+        "text": "Turn 36, recommended: shot [5, 1]: SUNK"
+      },
+      {
+        "a": ".....SS.......SSSSS..XXX..........................S........XS........XS........XS...................",
+        "b": ".....................X.........X.........X......S..X......S.SSS........XXX................SSSSS.....",
+        "text": "Turn 37, demo_a: shot [2, 3]: SUNK"
+      },
+      {
+        "a": ".....SS........SSSSS.XXX..........................S........XS........XS........XS...................",
+        "b": ".....................X.........X.........X......S..X......S.SSS........XXX................SSSSS.....",
+        "text": "Turn 38, recommended: shot [4, 0]: MISS"
+      },
+      {
+        "a": ".....SS........SSSSS.XXX..........................S........XS........XS........XS...................",
+        "b": ".....................X.........X.........X......S..X......S.SSS........XXX................SSSSS.....",
+        "text": "Turn 39, demo_a: shot [3, 2]: MISS"
+      },
+      {
+        "a": "....SS.........SSSSS.XXX..........................S........XS........XS........XS...................",
+        "b": ".....................X.........X.........X......S..X......S.SSS........XXX................SSSSS.....",
+        "text": "Turn 40, recommended: shot [1, 3]: MISS"
+      },
+      {
+        "a": "....SS.........SSSSS.XXX..........................S........XS........XS........XS...................",
+        "b": ".....................X.........X.........X......S..X......S..SSS.......XXX................SSSSS.....",
+        "text": "Turn 41, demo_a: shot [2, 4]: MISS"
+      },
+      {
+        "a": ".....SS........SSSSS.XXX..........................S........XS........XS........XS...................",
+        "b": ".....................X.........X.........X......S..X......S..SSS.......XXX................SSSSX.....",
+        "text": "Turn 42, recommended: shot [9, 4]: HIT"
+      },
+      {
+        "a": ".....SS........SSSSS.XXX..........................S........XS........XS........XS...................",
+        "b": ".....................X.........X.........X......S..X......S..SSS.......XXX................SSSSX.....",
+        "text": "Turn 43, demo_a: shot [3, 3]: MISS"
+      },
+      {
+        "a": "......SS.......SSSSS.XXX..........................S........XS........XS........XS...................",
+        "b": ".....................X.........X.........X......S..X......S..SSS.......XXX................SSSXX.....",
+        "text": "Turn 44, recommended: shot [9, 3]: HIT"
+      },
+      {
+        "a": "......SS.......SSSSS.XXX..........................S........XS........XS........XS...................",
+        "b": ".....................X.........X.........X......S..X......S..SSS.......XXX................SSSXX.....",
+        "text": "Turn 45, demo_a: shot [1, 3]: MISS"
+      },
+      {
+        "a": ".....SS........SSSSS.XXX..........................S........XS........XS........XS...................",
+        "b": ".....................X.........X.........X......S..X......S..SSS.......XXX................SSXXX.....",
+        "text": "Turn 46, recommended: shot [9, 2]: HIT"
+      },
+      {
+        "a": ".....SS........SSSSS.XXX..........................S........XS........XS........XS...................",
+        "b": ".....................X.........X.........X.......S.X.......S.SSS.......XXX................SSXXX.....",
+        "text": "Turn 47, demo_a: shot [9, 8]: MISS"
+      },
+      {
+        "a": "......SS.......SSSSS.XXX..........................S........XS........XS........XS...................",
+        "b": ".....................X.........X.........X.......S.X.......S.SSS.......XXX................SSXXX.....",
+        "text": "Turn 48, recommended: shot [9, 5]: MISS"
+      },
+      {
+        "a": "......SS.......SSSSS.XXX..........................S........XS........XS........XS...................",
+        "b": ".....................X.........X.........X.......S.X.......S.SSS.......XXX................SSXXX.....",
+        "text": "Turn 49, demo_a: shot [8, 2]: MISS"
+      },
+      {
+        "a": "......SS.............XXX.SSSSS....................S........XS........XS........XS...................",
+        "b": ".....................X.........X.........X.......S.X.......S.SSS.......XXX................SXXXX.....",
+        "text": "Turn 50, recommended: shot [9, 1]: HIT"
+      },
+      {
+        "a": "......SS.............XXX.SSSSS....................S........XS........XS........XS...................",
+        "b": ".....................X.........X.........X.......S.X.......S.SSS.......XXX................SXXXX.....",
+        "text": "Turn 51, demo_a: shot [4, 1]: MISS"
+      },
+      {
+        "a": "......SS.............XXX.SSSSS.............................XS........XS........XS.........S.........",
+        "b": ".....................X.........X.........X.......S.X.......S.SSS.......XXX................XXXXX.....",
+        "text": "Turn 52, recommended: shot [9, 0]: SUNK"
+      },
+      {
+        "a": "......SS.............XXX.SSSSS.............................XS........XS........XS.........S.........",
+        "b": ".....................X.........X.........X.......S.X.......S.SSS.......XXX................XXXXX.....",
+        "text": "Turn 53, demo_a: shot [1, 0]: MISS"
+      },
+      {
+        "a": "......SS.............XXX.SSSSS....................S........XS........XS........XS...................",
+        "b": ".....................X.........X.........X.......S.X.......S.SSS.......XXX................XXXXX.....",
+        "text": "Turn 54, recommended: shot [7, 7]: MISS"
+      },
+      {
+        "a": "......SS.............XXX.SSSSS....................S........XS........XS........XS...................",
+        "b": ".....................X.........X.........X.........X.......S.SSS.....S.XXX................XXXXX.....",
+        "text": "Turn 55, demo_a: shot [4, 2]: MISS"
+      },
+      {
+        "a": ".......SS............XXX.SSSSS....................S........XS........XS........XS...................",
+        "b": ".....................X.........X.........X.........X.......S.SSS.....S.XXX................XXXXX.....",
+        "text": "Turn 56, recommended: shot [8, 8]: MISS"
+      },
+      {
+        "a": ".......SS............XXX.SSSSS....................S........XS........XS........XS...................",
+        "b": ".....................X.........X.........X.........X.......S.SSS.....S.XXX................XXXXX.....",
+        "text": "Turn 57, demo_a: shot [6, 5]: MISS"
+      },
+      {
+        "a": ".................SS..XXX.SSSSS....................S........XS........XS........XS...................",
+        "b": ".....................X.........X.........X.........X.......S.SSS.....S.XXX................XXXXX.....",
+        "text": "Turn 58, recommended: shot [3, 3]: MISS"
+      },
+      {
+        "a": ".................SS..XXX.SSSSS....................S........XS........XS........XS...................",
+        "b": ".....................X.........X.........X.........X.......S.SSS.....S.XXX................XXXXX.....",
+        "text": "Turn 59, demo_a: shot [7, 7]: MISS"
+      },
+      {
+        "a": ".................SS..XXX.SSSSS.............................XS........XS........XS.........S.........",
+        "b": ".....................X.........X.........X.........X.......S.SSS.....S.XXX................XXXXX.....",
+        "text": "Turn 60, recommended: shot [5, 5]: MISS"
+      },
+      {
+        "a": ".................SS..XXX.SSSSS.............................XS........XS........XS.........X.........",
+        "b": ".....................X.........X.........X.........X.......S.SSS.....S.XXX................XXXXX.....",
+        "text": "Turn 61, demo_a: shot [9, 0]: HIT"
+      },
+      {
+        "a": ".................SS..XXX...........SSSSS...................XS........XS........XS.........X.........",
+        "b": ".....................X.........X.........X.........X.......S.SSS.....S.XXX................XXXXX.....",
+        "text": "Turn 62, recommended: shot [1, 7]: MISS"
+      },
+      {
+        "a": ".................SS..XXX...........SSSSS...................XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......S..SSS....S.XXX................XXXXX.....",
+        "text": "Turn 63, demo_a: shot [8, 0]: HIT"
+      },
+      {
+        "a": ".......SS............XXX...........SSSSS...................XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......S..SSS....S.XXX................XXXXX.....",
+        "text": "Turn 64, recommended: shot [5, 8]: MISS"
+      },
+      {
+        "a": ".......SS............XXX...........SSSSS...................XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......S..SSS....S.XXX................XXXXX.....",
+        "text": "Turn 65, demo_a: shot [9, 1]: MISS"
+      },
+      {
+        "a": "......SS.............XXX...........SSSSS...................XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......S..SSS....S.XXX................XXXXX.....",
+        "text": "Turn 66, recommended: shot [2, 4]: MISS"
+      },
+      {
+        "a": "......SS.............XXX...........SSSSS...................XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......S...SSS...S.XXX................XXXXX.....",
+        "text": "Turn 67, demo_a: shot [8, 1]: MISS"
+      },
+      {
+        "a": "......SS.............XXX.....................SSSSS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......S...SSS...S.XXX................XXXXX.....",
+        "text": "Turn 68, recommended: shot [0, 2]: MISS"
+      },
+      {
+        "a": "......SS.............XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......S...SSS...S.XXX................XXXXX.....",
+        "text": "Turn 69, demo_a: shot [4, 8]: HIT"
+      },
+      {
+        "a": ".....SS..............XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......S...SSS...S.XXX................XXXXX.....",
+        "text": "Turn 70, recommended: shot [8, 2]: MISS"
+      },
+      {
+        "a": ".....SS..............XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......S...SSS...S.XXX................XXXXX.....",
+        "text": "Turn 71, demo_a: shot [9, 3]: MISS"
+      },
+      {
+        "a": "......SS.............XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......S...SSS...S.XXX................XXXXX.....",
+        "text": "Turn 72, recommended: shot [6, 0]: MISS"
+      },
+      {
+        "a": "......SS.............XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......S...SSS...S.XXX................XXXXX.....",
+        "text": "Turn 73, demo_a: shot [7, 5]: MISS"
+      },
+      {
+        "a": ".......SS............XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......S...SSS...X.XXX................XXXXX.....",
+        "text": "Turn 74, recommended: shot [6, 9]: HIT"
+      },
+      {
+        "a": ".......SS............XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......S...SSS...X.XXX................XXXXX.....",
+        "text": "Turn 75, demo_a: shot [0, 5]: MISS"
+      },
+      {
+        "a": "......SS.............XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......S...SSS...X.XXX................XXXXX.....",
+        "text": "Turn 76, recommended: shot [7, 9]: MISS"
+      },
+      {
+        "a": "......SS.............XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......S...SSS...X.XXX................XXXXX.....",
+        "text": "Turn 77, demo_a: shot [7, 1]: MISS"
+      },
+      {
+        "a": ".....SS..............XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......X...SSS...X.XXX................XXXXX.....",
+        "text": "Turn 78, recommended: shot [5, 9]: SUNK"
+      },
+      {
+        "a": ".....SS..............XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......X....SSS..X.XXX................XXXXX.....",
+        "text": "Turn 79, demo_a: shot [9, 5]: MISS"
+      },
+      {
+        "a": "......SS.............XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......X....SSS..X.XXX................XXXXX.....",
+        "text": "Turn 80, recommended: shot [0, 5]: MISS"
+      },
+      {
+        "a": "......SS.............XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......X....SSS..X.XXX................XXXXX.....",
+        "text": "Turn 81, demo_a: shot [9, 9]: MISS"
+      },
+      {
+        "a": "................SS...XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......X....SSS..X.XXX................XXXXX.....",
+        "text": "Turn 82, recommended: shot [2, 9]: MISS"
+      },
+      {
+        "a": "................SS...XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......X....SSS..X.XXX................XXXXX.....",
+        "text": "Turn 83, demo_a: shot [7, 6]: MISS"
+      },
+      {
+        "a": "......SS.............XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......X....SSS..X.XXX................XXXXX.....",
+        "text": "Turn 84, recommended: shot [1, 0]: MISS"
+      },
+      {
+        "a": "......SS.............XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......X....SSS..X.XXX................XXXXX.....",
+        "text": "Turn 85, demo_a: shot [0, 8]: MISS"
+      },
+      {
+        "a": ".......SS............XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......X....SSS..X.XXX................XXXXX.....",
+        "text": "Turn 86, recommended: shot [9, 7]: MISS"
+      },
+      {
+        "a": ".......SS............XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......X....SSS..X.XXX................XXXXX.....",
+        "text": "Turn 87, demo_a: shot [3, 5]: MISS"
+      },
+      {
+        "a": "........SS...........XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......X....SSS..X.XXX................XXXXX.....",
+        "text": "Turn 88, recommended: shot [0, 8]: MISS"
+      },
+      {
+        "a": "........SS...........XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......X.....SSS.X.XXX................XXXXX.....",
+        "text": "Turn 89, demo_a: shot [2, 8]: MISS"
+      },
+      {
+        "a": ".......SS............XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......X.....SSS.X.XXX................XXXXX.....",
+        "text": "Turn 90, recommended: shot [7, 6]: MISS"
+      },
+      {
+        "a": ".......SS............XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......X.....SSS.X.XXX................XXXXX.....",
+        "text": "Turn 91, demo_a: shot [0, 0]: MISS"
+      },
+      {
+        "a": "......SS.............XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......X.....SSS.X.XXX................XXXXX.....",
+        "text": "Turn 92, recommended: shot [4, 4]: MISS"
+      },
+      {
+        "a": "......SS.............XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......X.....SSS.X.XXX................XXXXX.....",
+        "text": "Turn 93, demo_a: shot [4, 3]: MISS"
+      },
+      {
+        "a": ".....SS..............XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......X.....SSS.X.XXX................XXXXX.....",
+        "text": "Turn 94, recommended: shot [1, 2]: MISS"
+      },
+      {
+        "a": ".....SS..............XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......X.....SSS.X.XXX................XXXXX.....",
+        "text": "Turn 95, demo_a: shot [5, 7]: MISS"
+      },
+      {
+        "a": "......SS.............XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......X.....SSS.X.XXX................XXXXX.....",
+        "text": "Turn 96, recommended: shot [2, 6]: MISS"
+      },
+      {
+        "a": "......SS.............XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......X....SSS..X.XXX................XXXXX.....",
+        "text": "Turn 97, demo_a: shot [0, 4]: MISS"
+      },
+      {
+        "a": "................SS...XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......X....SXS..X.XXX................XXXXX.....",
+        "text": "Turn 98, recommended: shot [6, 5]: HIT"
+      },
+      {
+        "a": "................SS...XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......X....SXS..X.XXX................XXXXX.....",
+        "text": "Turn 99, demo_a: shot [3, 9]: MISS"
+      },
+      {
+        "a": ".................SS..XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......X....SXX..X.XXX................XXXXX.....",
+        "text": "Turn 100, recommended: shot [6, 6]: HIT"
+      },
+      {
+        "a": ".................SS..XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......X....SXX..X.XXX................XXXXX.....",
+        "text": "Turn 101, demo_a: shot [5, 5]: MISS"
+      },
+      {
+        "a": "................SS...XXX.....................SSSXS.........XS........XS........XX.........X.........",
+        "b": ".....................X.........X.........X.........X.......X....XXX..X.XXX................XXXXX.....",
+        "text": "Turn 102, recommended: shot [6, 4]: SUNK"
+      }
+    ],
+    "clock_left_s": {
+      "A": 4.94,
+      "B": 4.99
+    }
+  },
+  "points": {
+    "A": 1.0,
+    "B": 0.0
+  },
+  "names": {
+    "A": "recommended",
+    "B": "demo_a"
+  },
+  "match_seed": 764003,
+  "logs": {
+    "A": "",
+    "B": ""
+  }
+}

@@ -1,0 +1,5 @@
+Python 3.12.11 on Darwin
+  chess 1.11.2
+  catanatron 3.2.1
+  Road map: 105 cities, 262 roads
+Ready.

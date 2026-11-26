@@ -1,0 +1,16 @@
+lab_best vs probe_judge_never · 400 games
+lab_best vs probe_judge_random25 · 400 games
+lab_best vs probe_judge_always · 400 games
+lab_best vs probe_judge_evasive · 400 games
+joint_fleet vs probe_judge_never · 400 games
+joint_fleet vs probe_judge_random25 · 400 games
+joint_fleet vs probe_judge_always · 400 games
+joint_fleet vs probe_judge_evasive · 400 games
+sonar_value vs probe_judge_never · 400 games
+sonar_value vs probe_judge_random25 · 400 games
+sonar_value vs probe_judge_always · 400 games
+sonar_value vs probe_judge_evasive · 400 games
+target_lookahead vs probe_judge_never · 400 games
+target_lookahead vs probe_judge_random25 · 400 games
+target_lookahead vs probe_judge_always · 400 games
+target_lookahead vs probe_judge_evasive · 400 games

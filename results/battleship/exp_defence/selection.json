@@ -1,0 +1,39 @@
+{
+  "top_worst": [
+    "anti_damage_away",
+    "hunt_risk",
+    "anti_density"
+  ],
+  "top_mean": [
+    "hunt_risk",
+    "keep_edge",
+    "anti_damage_away"
+  ],
+  "unrestricted_bounds": [
+    70.16968293752473,
+    70.17928000003216
+  ],
+  "opponent_weights": {
+    "edge_counter": 0.982125,
+    "perimeter_first": 0.017875,
+    "center_first": 0.0,
+    "checkerboard": 0.0,
+    "density_static": 0.0,
+    "adaptive": 0.0,
+    "inward_hunter": 0.0
+  },
+  "max_weight_constraint": 1.0,
+  "mixed_weights": {
+    "evasive": 0.49111227780694516,
+    "hunt_risk": 0.5088877221930548
+  },
+  "mixed_screen_payoffs": {
+    "edge_counter": 70.1698349958749,
+    "perimeter_first": 70.89358133953348,
+    "center_first": 103.27057901447536,
+    "checkerboard": 122.84802107552689,
+    "density_static": 107.21678391959799,
+    "adaptive": 72.38193392334809,
+    "inward_hunter": 128.4735129003225
+  }
+}

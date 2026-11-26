@@ -1,0 +1,11 @@
+..
+[chaos] strategy exceptions on impossible inputs: 0
+.....
+[official-engine fuzz] 120 games, wins 107, max turn 32.6 ms, max game 0.077 s, turns with no legal move 386, reasons {'fleet_destroyed': 119, 'more_segments_destroyed': 1}
+...
+[stress] worst dense-hit beam step 1.4 ms
+.
+----------------------------------------------------------------------
+Ran 11 tests in 11.502s
+
+OK

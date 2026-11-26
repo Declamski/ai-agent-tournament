@@ -1,0 +1,47 @@
+[
+  {
+    "seed": 61,
+    "agents": [
+      "lab/battleship/agents/filter_adaptive_sonar_flat.py",
+      "lab/battleship/agents/filter_fixed.py"
+    ],
+    "turns": 62,
+    "differences": []
+  },
+  {
+    "seed": 62,
+    "agents": [
+      "lab/battleship/agents/filter_fixed.py",
+      "lab/battleship/agents/filter_adaptive_sonar_flat.py"
+    ],
+    "turns": 86,
+    "differences": []
+  },
+  {
+    "seed": 63,
+    "agents": [
+      "lab/battleship/agents/filter_adaptive_sonar_flat.py",
+      "lab/battleship/agents/filter_fixed.py"
+    ],
+    "turns": 70,
+    "differences": []
+  },
+  {
+    "seed": 64,
+    "agents": [
+      "lab/battleship/agents/filter_fixed.py",
+      "lab/battleship/agents/filter_adaptive_sonar_flat.py"
+    ],
+    "turns": 142,
+    "differences": []
+  },
+  {
+    "seed": 65,
+    "agents": [
+      "lab/battleship/agents/filter_adaptive_sonar_flat.py",
+      "lab/battleship/agents/filter_fixed.py"
+    ],
+    "turns": 71,
+    "differences": []
+  }
+]
