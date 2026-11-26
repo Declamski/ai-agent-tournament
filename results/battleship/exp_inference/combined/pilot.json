@@ -1,0 +1,972 @@
+{
+  "agents": {
+    "lab_best": "lab/battleship/agents/lab_best.py",
+    "probe_judge_never": "lab/battleship/agents/probe_judge_never.py",
+    "probe_judge_random25": "lab/battleship/agents/probe_judge_random25.py",
+    "probe_judge_always": "lab/battleship/agents/probe_judge_always.py",
+    "probe_judge_evasive": "lab/battleship/agents/probe_judge_evasive.py",
+    "combined": "lab/battleship/exp_inference/agents/combined.py"
+  },
+  "games_per_pairing": 40,
+  "first_match_seed": 815000,
+  "last_match_seed": 815019,
+  "clock_scale": 1.0,
+  "workers": 12,
+  "fast_zoo_adapter": true,
+  "interval_note": "Wilson estimates individual-game uncertainty. The bootstrap resamples side-swapped seeds together.",
+  "pooled_timing": {
+    "lab_best": {
+      "games": 160,
+      "decision_s_p95": 0.11188437953824176,
+      "decision_s_max": 0.147086541634053,
+      "decision_s_over_2_5": 0
+    },
+    "probe_judge_never": {
+      "games": 80,
+      "decision_s_p95": 0.0068381766497623165,
+      "decision_s_max": 0.014495624112896621,
+      "decision_s_over_2_5": 0
+    },
+    "probe_judge_random25": {
+      "games": 80,
+      "decision_s_p95": 0.018714640365215002,
+      "decision_s_max": 0.03119545814115554,
+      "decision_s_over_2_5": 0
+    },
+    "probe_judge_always": {
+      "games": 80,
+      "decision_s_p95": 0.04595217644236982,
+      "decision_s_max": 0.07256020046770573,
+      "decision_s_over_2_5": 0
+    },
+    "probe_judge_evasive": {
+      "games": 80,
+      "decision_s_p95": 0.04470005796756595,
+      "decision_s_max": 0.05962358135730028,
+      "decision_s_over_2_5": 0
+    },
+    "combined": {
+      "games": 160,
+      "decision_s_p95": 0.3974265854223631,
+      "decision_s_max": 0.638721791212447,
+      "decision_s_over_2_5": 0
+    }
+  },
+  "pairings": [
+    {
+      "a": "lab_best",
+      "b": "probe_judge_never",
+      "lab_best": {
+        "games": 40,
+        "wins": 40,
+        "draws": 0,
+        "win_rate": 1.0,
+        "wilson_95": [
+          0.9123783988027135,
+          1.0
+        ],
+        "matched_win_rate_95": [
+          1.0,
+          1.0
+        ],
+        "points_rate": 1.0,
+        "matched_points_rate_95": [
+          1.0,
+          1.0
+        ],
+        "winning_turns": {
+          "29": 2,
+          "30": 1,
+          "32": 1,
+          "33": 1,
+          "34": 2,
+          "37": 1,
+          "38": 3,
+          "39": 2,
+          "40": 4,
+          "41": 2,
+          "43": 2,
+          "44": 1,
+          "45": 2,
+          "48": 1,
+          "49": 2,
+          "50": 3,
+          "51": 1,
+          "52": 2,
+          "57": 1,
+          "58": 1,
+          "59": 1,
+          "69": 1,
+          "70": 2,
+          "77": 1
+        },
+        "fleet_sunk": 40,
+        "mean_turns_to_sink_completed": 45.575,
+        "median_turns_to_sink_completed": 43.0,
+        "mean_turns_capped_at_150": 45.575,
+        "median_turns_capped_at_150": 43.0,
+        "mean_turns_capped_95": [
+          42.875,
+          48.325
+        ],
+        "mean_segments": 17.0,
+        "mean_sonar_used": 2.0,
+        "decision_s_p95": 0.0967263841361273,
+        "decision_s_max": 0.12224616552703083,
+        "decision_cpu_s_p95": 0.030499150000000138,
+        "decision_cpu_s_max": 0.03259100000000009,
+        "decision_s_over_2_5": 0,
+        "decision_s_over_5": 0,
+        "decision_s_over_scaled_budget": 0,
+        "illegal_actions": 0,
+        "incidents": {}
+      },
+      "probe_judge_never": {
+        "games": 40,
+        "wins": 0,
+        "draws": 0,
+        "win_rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.08762160119728664
+        ],
+        "matched_win_rate_95": [
+          0.0,
+          0.0
+        ],
+        "points_rate": 0.0,
+        "matched_points_rate_95": [
+          0.0,
+          0.0
+        ],
+        "winning_turns": {},
+        "fleet_sunk": 0,
+        "mean_turns_to_sink_completed": null,
+        "median_turns_to_sink_completed": null,
+        "mean_turns_capped_at_150": 150.0,
+        "median_turns_capped_at_150": 150.0,
+        "mean_turns_capped_95": [
+          150.0,
+          150.0
+        ],
+        "mean_segments": 0.575,
+        "mean_sonar_used": 0.0,
+        "decision_s_p95": 0.006638571724761277,
+        "decision_s_max": 0.014495624112896621,
+        "decision_cpu_s_p95": 0.002325000000000018,
+        "decision_cpu_s_max": 0.002910000000000329,
+        "decision_s_over_2_5": 0,
+        "decision_s_over_5": 0,
+        "decision_s_over_scaled_budget": 0,
+        "illegal_actions": 0,
+        "incidents": {}
+      }
+    },
+    {
+      "a": "lab_best",
+      "b": "probe_judge_random25",
+      "lab_best": {
+        "games": 40,
+        "wins": 40,
+        "draws": 0,
+        "win_rate": 1.0,
+        "wilson_95": [
+          0.9123783988027135,
+          1.0
+        ],
+        "matched_win_rate_95": [
+          1.0,
+          1.0
+        ],
+        "points_rate": 1.0,
+        "matched_points_rate_95": [
+          1.0,
+          1.0
+        ],
+        "winning_turns": {
+          "31": 1,
+          "35": 1,
+          "37": 1,
+          "39": 2,
+          "40": 3,
+          "41": 1,
+          "42": 1,
+          "43": 2,
+          "44": 1,
+          "45": 3,
+          "46": 1,
+          "47": 1,
+          "52": 1,
+          "54": 1,
+          "58": 1,
+          "60": 1,
+          "61": 2,
+          "63": 1,
+          "65": 1,
+          "66": 2,
+          "67": 2,
+          "71": 1,
+          "73": 1,
+          "77": 1,
+          "81": 1,
+          "82": 1,
+          "85": 1,
+          "87": 1,
+          "92": 1,
+          "98": 1,
+          "102": 1
+        },
+        "fleet_sunk": 40,
+        "mean_turns_to_sink_completed": 58.25,
+        "median_turns_to_sink_completed": 56.0,
+        "mean_turns_capped_at_150": 58.25,
+        "median_turns_capped_at_150": 56.0,
+        "mean_turns_capped_95": [
+          52.824375,
+          63.90124999999999
+        ],
+        "mean_segments": 17.0,
+        "mean_sonar_used": 2.0,
+        "decision_s_p95": 0.10552477102028203,
+        "decision_s_max": 0.1158397524850443,
+        "decision_cpu_s_p95": 0.03665404999999999,
+        "decision_cpu_s_max": 0.037695000000000145,
+        "decision_s_over_2_5": 0,
+        "decision_s_over_5": 0,
+        "decision_s_over_scaled_budget": 0,
+        "illegal_actions": 0,
+        "incidents": {}
+      },
+      "probe_judge_random25": {
+        "games": 40,
+        "wins": 0,
+        "draws": 0,
+        "win_rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.08762160119728664
+        ],
+        "matched_win_rate_95": [
+          0.0,
+          0.0
+        ],
+        "points_rate": 0.0,
+        "matched_points_rate_95": [
+          0.0,
+          0.0
+        ],
+        "winning_turns": {},
+        "fleet_sunk": 0,
+        "mean_turns_to_sink_completed": null,
+        "median_turns_to_sink_completed": null,
+        "mean_turns_capped_at_150": 150.0,
+        "median_turns_capped_at_150": 150.0,
+        "mean_turns_capped_95": [
+          150.0,
+          150.0
+        ],
+        "mean_segments": 0.575,
+        "mean_sonar_used": 0.0,
+        "decision_s_p95": 0.016431568225380035,
+        "decision_s_max": 0.03119545814115554,
+        "decision_cpu_s_p95": 0.004010449999999857,
+        "decision_cpu_s_max": 0.0041039999999999965,
+        "decision_s_over_2_5": 0,
+        "decision_s_over_5": 0,
+        "decision_s_over_scaled_budget": 0,
+        "illegal_actions": 0,
+        "incidents": {}
+      }
+    },
+    {
+      "a": "lab_best",
+      "b": "probe_judge_always",
+      "lab_best": {
+        "games": 40,
+        "wins": 40,
+        "draws": 0,
+        "win_rate": 1.0,
+        "wilson_95": [
+          0.9123783988027135,
+          1.0
+        ],
+        "matched_win_rate_95": [
+          1.0,
+          1.0
+        ],
+        "points_rate": 1.0,
+        "matched_points_rate_95": [
+          1.0,
+          1.0
+        ],
+        "winning_turns": {
+          "24": 1,
+          "33": 1,
+          "34": 1,
+          "36": 1,
+          "38": 1,
+          "39": 2,
+          "41": 1,
+          "42": 2,
+          "43": 1,
+          "44": 1,
+          "45": 2,
+          "47": 1,
+          "50": 2,
+          "51": 1,
+          "52": 1,
+          "55": 1,
+          "62": 2,
+          "64": 1,
+          "65": 1,
+          "67": 2,
+          "68": 1,
+          "70": 1,
+          "72": 1,
+          "73": 1,
+          "77": 1,
+          "78": 1,
+          "88": 1,
+          "89": 1,
+          "101": 1,
+          "113": 1,
+          "122": 1,
+          "133": 1
+        },
+        "fleet_sunk": 38,
+        "mean_turns_to_sink_completed": 61.078947368421055,
+        "median_turns_to_sink_completed": 53.5,
+        "mean_turns_capped_at_150": 65.525,
+        "median_turns_capped_at_150": 58.5,
+        "mean_turns_capped_95": [
+          55.722500000000004,
+          77.00499999999997
+        ],
+        "mean_segments": 16.925,
+        "mean_sonar_used": 1.975,
+        "decision_s_p95": 0.11269226766889914,
+        "decision_s_max": 0.1235248320735991,
+        "decision_cpu_s_p95": 0.04217519999999999,
+        "decision_cpu_s_max": 0.04491900000000004,
+        "decision_s_over_2_5": 0,
+        "decision_s_over_5": 0,
+        "decision_s_over_scaled_budget": 0,
+        "illegal_actions": 0,
+        "incidents": {}
+      },
+      "probe_judge_always": {
+        "games": 40,
+        "wins": 0,
+        "draws": 0,
+        "win_rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.08762160119728664
+        ],
+        "matched_win_rate_95": [
+          0.0,
+          0.0
+        ],
+        "points_rate": 0.0,
+        "matched_points_rate_95": [
+          0.0,
+          0.0
+        ],
+        "winning_turns": {},
+        "fleet_sunk": 0,
+        "mean_turns_to_sink_completed": null,
+        "median_turns_to_sink_completed": null,
+        "mean_turns_capped_at_150": 150.0,
+        "median_turns_capped_at_150": 150.0,
+        "mean_turns_capped_95": [
+          150.0,
+          150.0
+        ],
+        "mean_segments": 0.625,
+        "mean_sonar_used": 0.0,
+        "decision_s_p95": 0.031046932522440326,
+        "decision_s_max": 0.046320498338900506,
+        "decision_cpu_s_p95": 0.005591749999999574,
+        "decision_cpu_s_max": 0.006179999999999908,
+        "decision_s_over_2_5": 0,
+        "decision_s_over_5": 0,
+        "decision_s_over_scaled_budget": 0,
+        "illegal_actions": 0,
+        "incidents": {}
+      }
+    },
+    {
+      "a": "lab_best",
+      "b": "probe_judge_evasive",
+      "lab_best": {
+        "games": 40,
+        "wins": 40,
+        "draws": 0,
+        "win_rate": 1.0,
+        "wilson_95": [
+          0.9123783988027135,
+          1.0
+        ],
+        "matched_win_rate_95": [
+          1.0,
+          1.0
+        ],
+        "points_rate": 1.0,
+        "matched_points_rate_95": [
+          1.0,
+          1.0
+        ],
+        "winning_turns": {
+          "37": 1,
+          "38": 1,
+          "41": 1,
+          "43": 1,
+          "44": 1,
+          "45": 2,
+          "46": 2,
+          "47": 1,
+          "49": 1,
+          "50": 3,
+          "51": 1,
+          "53": 1,
+          "54": 1,
+          "55": 1,
+          "57": 1,
+          "59": 1,
+          "61": 1,
+          "62": 1,
+          "63": 1,
+          "64": 2,
+          "65": 1,
+          "66": 1,
+          "70": 1,
+          "71": 1,
+          "76": 1,
+          "79": 1,
+          "86": 1,
+          "88": 1,
+          "89": 1,
+          "98": 2,
+          "99": 1,
+          "102": 1,
+          "129": 1,
+          "141": 1
+        },
+        "fleet_sunk": 40,
+        "mean_turns_to_sink_completed": 65.775,
+        "median_turns_to_sink_completed": 60.0,
+        "mean_turns_capped_at_150": 65.775,
+        "median_turns_capped_at_150": 60.0,
+        "mean_turns_capped_95": [
+          58.4225,
+          72.87812499999998
+        ],
+        "mean_segments": 17.0,
+        "mean_sonar_used": 2.0,
+        "decision_s_p95": 0.11040385290398254,
+        "decision_s_max": 0.147086541634053,
+        "decision_cpu_s_p95": 0.03498409999999969,
+        "decision_cpu_s_max": 0.043012999999999746,
+        "decision_s_over_2_5": 0,
+        "decision_s_over_5": 0,
+        "decision_s_over_scaled_budget": 0,
+        "illegal_actions": 0,
+        "incidents": {}
+      },
+      "probe_judge_evasive": {
+        "games": 40,
+        "wins": 0,
+        "draws": 0,
+        "win_rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.08762160119728664
+        ],
+        "matched_win_rate_95": [
+          0.0,
+          0.0
+        ],
+        "points_rate": 0.0,
+        "matched_points_rate_95": [
+          0.0,
+          0.0
+        ],
+        "winning_turns": {},
+        "fleet_sunk": 0,
+        "mean_turns_to_sink_completed": null,
+        "median_turns_to_sink_completed": null,
+        "mean_turns_capped_at_150": 150.0,
+        "median_turns_capped_at_150": 150.0,
+        "mean_turns_capped_95": [
+          150.0,
+          150.0
+        ],
+        "mean_segments": 0.625,
+        "mean_sonar_used": 0.0,
+        "decision_s_p95": 0.04609092526952733,
+        "decision_s_max": 0.05962358135730028,
+        "decision_cpu_s_p95": 0.007659000000000644,
+        "decision_cpu_s_max": 0.00978100000000015,
+        "decision_s_over_2_5": 0,
+        "decision_s_over_5": 0,
+        "decision_s_over_scaled_budget": 0,
+        "illegal_actions": 0,
+        "incidents": {}
+      }
+    },
+    {
+      "a": "combined",
+      "b": "probe_judge_never",
+      "combined": {
+        "games": 40,
+        "wins": 40,
+        "draws": 0,
+        "win_rate": 1.0,
+        "wilson_95": [
+          0.9123783988027135,
+          1.0
+        ],
+        "matched_win_rate_95": [
+          1.0,
+          1.0
+        ],
+        "points_rate": 1.0,
+        "matched_points_rate_95": [
+          1.0,
+          1.0
+        ],
+        "winning_turns": {
+          "26": 1,
+          "29": 1,
+          "32": 1,
+          "33": 1,
+          "34": 2,
+          "37": 1,
+          "38": 1,
+          "40": 2,
+          "41": 3,
+          "42": 2,
+          "43": 2,
+          "46": 3,
+          "47": 2,
+          "48": 1,
+          "49": 1,
+          "50": 1,
+          "52": 2,
+          "53": 1,
+          "54": 1,
+          "55": 5,
+          "56": 1,
+          "58": 2,
+          "61": 1,
+          "69": 1,
+          "86": 1
+        },
+        "fleet_sunk": 40,
+        "mean_turns_to_sink_completed": 47.225,
+        "median_turns_to_sink_completed": 46.5,
+        "mean_turns_capped_at_150": 47.225,
+        "median_turns_capped_at_150": 46.5,
+        "mean_turns_capped_95": [
+          44.149375,
+          50.750625
+        ],
+        "mean_segments": 17.0,
+        "mean_sonar_used": 1.925,
+        "decision_s_p95": 0.31455861678696234,
+        "decision_s_max": 0.33408149459864944,
+        "decision_cpu_s_p95": 0.13834380000000052,
+        "decision_cpu_s_max": 0.14655099999999943,
+        "decision_s_over_2_5": 0,
+        "decision_s_over_5": 0,
+        "decision_s_over_scaled_budget": 0,
+        "illegal_actions": 0,
+        "incidents": {}
+      },
+      "probe_judge_never": {
+        "games": 40,
+        "wins": 0,
+        "draws": 0,
+        "win_rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.08762160119728664
+        ],
+        "matched_win_rate_95": [
+          0.0,
+          0.0
+        ],
+        "points_rate": 0.0,
+        "matched_points_rate_95": [
+          0.0,
+          0.0
+        ],
+        "winning_turns": {},
+        "fleet_sunk": 0,
+        "mean_turns_to_sink_completed": null,
+        "median_turns_to_sink_completed": null,
+        "mean_turns_capped_at_150": 150.0,
+        "median_turns_capped_at_150": 150.0,
+        "mean_turns_capped_95": [
+          150.0,
+          150.0
+        ],
+        "mean_segments": 0.65,
+        "mean_sonar_used": 0.0,
+        "decision_s_p95": 0.00719146967749111,
+        "decision_s_max": 0.009314247174188495,
+        "decision_cpu_s_p95": 0.0029559999999995367,
+        "decision_cpu_s_max": 0.004008000000000678,
+        "decision_s_over_2_5": 0,
+        "decision_s_over_5": 0,
+        "decision_s_over_scaled_budget": 0,
+        "illegal_actions": 0,
+        "incidents": {}
+      }
+    },
+    {
+      "a": "combined",
+      "b": "probe_judge_random25",
+      "combined": {
+        "games": 40,
+        "wins": 40,
+        "draws": 0,
+        "win_rate": 1.0,
+        "wilson_95": [
+          0.9123783988027135,
+          1.0
+        ],
+        "matched_win_rate_95": [
+          1.0,
+          1.0
+        ],
+        "points_rate": 1.0,
+        "matched_points_rate_95": [
+          1.0,
+          1.0
+        ],
+        "winning_turns": {
+          "28": 1,
+          "35": 1,
+          "36": 1,
+          "38": 2,
+          "39": 1,
+          "40": 1,
+          "43": 1,
+          "45": 1,
+          "46": 2,
+          "47": 3,
+          "51": 1,
+          "54": 2,
+          "57": 1,
+          "58": 3,
+          "61": 2,
+          "66": 1,
+          "73": 1,
+          "74": 3,
+          "79": 1,
+          "80": 1,
+          "86": 1,
+          "88": 1,
+          "90": 2,
+          "100": 1,
+          "102": 1,
+          "106": 1,
+          "112": 1,
+          "123": 1
+        },
+        "fleet_sunk": 39,
+        "mean_turns_to_sink_completed": 64.2051282051282,
+        "median_turns_to_sink_completed": 58.0,
+        "mean_turns_capped_at_150": 66.35,
+        "median_turns_capped_at_150": 58.0,
+        "mean_turns_capped_95": [
+          58.775,
+          74.37812499999998
+        ],
+        "mean_segments": 16.95,
+        "mean_sonar_used": 1.95,
+        "decision_s_p95": 0.45324977474519984,
+        "decision_s_max": 0.638721791212447,
+        "decision_cpu_s_p95": 0.20623274999999996,
+        "decision_cpu_s_max": 0.2517120000000006,
+        "decision_s_over_2_5": 0,
+        "decision_s_over_5": 0,
+        "decision_s_over_scaled_budget": 0,
+        "illegal_actions": 0,
+        "incidents": {}
+      },
+      "probe_judge_random25": {
+        "games": 40,
+        "wins": 0,
+        "draws": 0,
+        "win_rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.08762160119728664
+        ],
+        "matched_win_rate_95": [
+          0.0,
+          0.0
+        ],
+        "points_rate": 0.0,
+        "matched_points_rate_95": [
+          0.0,
+          0.0
+        ],
+        "winning_turns": {},
+        "fleet_sunk": 0,
+        "mean_turns_to_sink_completed": null,
+        "median_turns_to_sink_completed": null,
+        "mean_turns_capped_at_150": 150.0,
+        "median_turns_capped_at_150": 150.0,
+        "mean_turns_capped_95": [
+          150.0,
+          150.0
+        ],
+        "mean_segments": 0.675,
+        "mean_sonar_used": 0.0,
+        "decision_s_p95": 0.024055745609803107,
+        "decision_s_max": 0.030089996987953782,
+        "decision_cpu_s_p95": 0.005099500000001085,
+        "decision_cpu_s_max": 0.007217000000000029,
+        "decision_s_over_2_5": 0,
+        "decision_s_over_5": 0,
+        "decision_s_over_scaled_budget": 0,
+        "illegal_actions": 0,
+        "incidents": {}
+      }
+    },
+    {
+      "a": "combined",
+      "b": "probe_judge_always",
+      "combined": {
+        "games": 40,
+        "wins": 40,
+        "draws": 0,
+        "win_rate": 1.0,
+        "wilson_95": [
+          0.9123783988027135,
+          1.0
+        ],
+        "matched_win_rate_95": [
+          1.0,
+          1.0
+        ],
+        "points_rate": 1.0,
+        "matched_points_rate_95": [
+          1.0,
+          1.0
+        ],
+        "winning_turns": {
+          "32": 2,
+          "33": 1,
+          "36": 1,
+          "38": 2,
+          "40": 1,
+          "41": 1,
+          "43": 1,
+          "44": 1,
+          "46": 2,
+          "47": 1,
+          "50": 2,
+          "51": 1,
+          "52": 1,
+          "58": 2,
+          "59": 2,
+          "63": 2,
+          "65": 1,
+          "66": 1,
+          "71": 1,
+          "72": 1,
+          "76": 1,
+          "79": 1,
+          "80": 1,
+          "83": 2,
+          "84": 1,
+          "89": 1,
+          "99": 1,
+          "101": 1,
+          "102": 1,
+          "123": 1,
+          "128": 1
+        },
+        "fleet_sunk": 39,
+        "mean_turns_to_sink_completed": 63.58974358974359,
+        "median_turns_to_sink_completed": 59.0,
+        "mean_turns_capped_at_150": 65.75,
+        "median_turns_capped_at_150": 59.0,
+        "mean_turns_capped_95": [
+          58.024375,
+          74.750625
+        ],
+        "mean_segments": 16.95,
+        "mean_sonar_used": 1.95,
+        "decision_s_p95": 0.4257535156677477,
+        "decision_s_max": 0.4491923324530944,
+        "decision_cpu_s_p95": 0.19152554999999827,
+        "decision_cpu_s_max": 0.21869500000000208,
+        "decision_s_over_2_5": 0,
+        "decision_s_over_5": 0,
+        "decision_s_over_scaled_budget": 0,
+        "illegal_actions": 0,
+        "incidents": {}
+      },
+      "probe_judge_always": {
+        "games": 40,
+        "wins": 0,
+        "draws": 0,
+        "win_rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.08762160119728664
+        ],
+        "matched_win_rate_95": [
+          0.0,
+          0.0
+        ],
+        "points_rate": 0.0,
+        "matched_points_rate_95": [
+          0.0,
+          0.0
+        ],
+        "winning_turns": {},
+        "fleet_sunk": 0,
+        "mean_turns_to_sink_completed": null,
+        "median_turns_to_sink_completed": null,
+        "mean_turns_capped_at_150": 150.0,
+        "median_turns_capped_at_150": 150.0,
+        "mean_turns_capped_95": [
+          150.0,
+          150.0
+        ],
+        "mean_segments": 0.7,
+        "mean_sonar_used": 0.0,
+        "decision_s_p95": 0.05384145477437412,
+        "decision_s_max": 0.07256020046770573,
+        "decision_cpu_s_p95": 0.0061342499999988195,
+        "decision_cpu_s_max": 0.007692000000001364,
+        "decision_s_over_2_5": 0,
+        "decision_s_over_5": 0,
+        "decision_s_over_scaled_budget": 0,
+        "illegal_actions": 0,
+        "incidents": {}
+      }
+    },
+    {
+      "a": "combined",
+      "b": "probe_judge_evasive",
+      "combined": {
+        "games": 40,
+        "wins": 40,
+        "draws": 0,
+        "win_rate": 1.0,
+        "wilson_95": [
+          0.9123783988027135,
+          1.0
+        ],
+        "matched_win_rate_95": [
+          1.0,
+          1.0
+        ],
+        "points_rate": 1.0,
+        "matched_points_rate_95": [
+          1.0,
+          1.0
+        ],
+        "winning_turns": {
+          "34": 1,
+          "38": 1,
+          "39": 1,
+          "43": 2,
+          "44": 1,
+          "45": 2,
+          "46": 1,
+          "47": 1,
+          "48": 1,
+          "49": 1,
+          "50": 2,
+          "51": 4,
+          "52": 1,
+          "55": 1,
+          "56": 1,
+          "57": 1,
+          "59": 1,
+          "61": 1,
+          "62": 1,
+          "63": 1,
+          "64": 1,
+          "69": 2,
+          "70": 1,
+          "72": 1,
+          "79": 1,
+          "86": 1,
+          "92": 1,
+          "95": 1,
+          "99": 1,
+          "102": 1
+        },
+        "fleet_sunk": 37,
+        "mean_turns_to_sink_completed": 59.108108108108105,
+        "median_turns_to_sink_completed": 52.0,
+        "mean_turns_capped_at_150": 65.925,
+        "median_turns_capped_at_150": 55.5,
+        "mean_turns_capped_95": [
+          58.722500000000004,
+          73.85187499999998
+        ],
+        "mean_segments": 16.85,
+        "mean_sonar_used": 1.9,
+        "decision_s_p95": 0.3910198262077756,
+        "decision_s_max": 0.4931026714621112,
+        "decision_cpu_s_p95": 0.19831375000000007,
+        "decision_cpu_s_max": 0.2399900000000006,
+        "decision_s_over_2_5": 0,
+        "decision_s_over_5": 0,
+        "decision_s_over_scaled_budget": 0,
+        "illegal_actions": 0,
+        "incidents": {}
+      },
+      "probe_judge_evasive": {
+        "games": 40,
+        "wins": 0,
+        "draws": 0,
+        "win_rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.08762160119728664
+        ],
+        "matched_win_rate_95": [
+          0.0,
+          0.0
+        ],
+        "points_rate": 0.0,
+        "matched_points_rate_95": [
+          0.0,
+          0.0
+        ],
+        "winning_turns": {},
+        "fleet_sunk": 0,
+        "mean_turns_to_sink_completed": null,
+        "median_turns_to_sink_completed": null,
+        "mean_turns_capped_at_150": 150.0,
+        "median_turns_capped_at_150": 150.0,
+        "mean_turns_capped_95": [
+          150.0,
+          150.0
+        ],
+        "mean_segments": 0.725,
+        "mean_sonar_used": 0.0,
+        "decision_s_p95": 0.02550108626601286,
+        "decision_s_max": 0.058184880996122956,
+        "decision_cpu_s_p95": 0.01158245000000103,
+        "decision_cpu_s_max": 0.01438000000000006,
+        "decision_s_over_2_5": 0,
+        "decision_s_over_5": 0,
+        "decision_s_over_scaled_budget": 0,
+        "illegal_actions": 0,
+        "incidents": {}
+      }
+    }
+  ]
+}
