@@ -496,7 +496,7 @@ The cost of each goal is a precondition on the hand (`_goal_options`, `_deficit`
 - **Policy:** raw Q is mostly the luck shared by every goal in a state, so the policy adds the *advantage* (Q(s,g) minus the average over the open goals), and only when training has tried every open goal in that state (`_goal_advantages`).
 - `state_features` returns the phase plus `goal_state`. `action_value` is the advanced score of an action plus the advantage of the goal it serves.
 
-**Dice and hidden cards.** No expectiminimax or tree search in the final agent. Dice enter through production in pips, hidden cards through the tracker. We measured what Monte Carlo search could add before building it (below): even with the hidden cards revealed, it gave nothing within the clock.
+**Dice and hidden cards.** No expectiminimax or tree search in the final agent. Dice enter through production in pips, hidden cards through the tracker. Valuing goals by the expected number of turns to afford them gave nothing (49.0%, below). We measured what Monte Carlo search could add before building it (below): even with the hidden cards revealed, it gave nothing within the clock.
 
 ### How we tested
 
@@ -546,8 +546,11 @@ Each row is a change to the agent of the time, against the version without it. 3
 | Longest Road as a goal that trades fund | 49.6% | no |
 | Count the second settlement's starting cards | 50.7% | no |
 | Exact Longest Road count matching the engine (9,216 of 9,216 checks, against 9,214 for the simple count) | 50.3% ± 1.4%, 5,000 games | no |
+| Value goals by expected turns to afford them: income `2 × pips / 36` per resource, surplus traded at our bank and port rates, value `worth × 0.8^T`, plus a Largest Army share from P(knight) among unseen cards | 49.0% ± 1.4%, 5,000 games; seven settings (discount 0.7 and 0.9, army share off or doubled, other goal weights) 48.6–50.0%, 3,000 games each | no |
+| Block the rival: settle on the free spot the rival's roads are heading for (strength 0.5 / 1 / 2) | 50.2% at each strength, 3,000 games; changed 0.33% of decisions | no |
+| Steer roads away from spots the rival is also heading for (strength 0.5 / 1) | 49.7%, 3,000 games; changed 1.4% of decisions | no |
 
-**Thirteen cheap variants of the planner** (3,000 games each, ±1.8%)
+**Fourteen cheap variants of the planner** (3,000 games each, ±1.8%)
 
 | Idea | Result |
 |---|---|
@@ -555,6 +558,7 @@ Each row is a change to the agent of the time, against the version without it. 3
 | Knight after rolling instead of before | 49.9% |
 | No unplanned roads unless the hand is over 7 | 50.0% |
 | Robber: 3× weight on tiles the rival needs | 50.9% |
+| Robber: no weight on tiles the rival needs (tracker not used for the robber) | 49.7% |
 | Robber: 3× steal bonus | 50.0% |
 | Robber: 3× penalty for blocking our own tiles | 49.9% |
 | Spare development cards bought less eagerly (45 → 30) | 50.0% |
@@ -598,7 +602,7 @@ None kept. Exactly 50.0% means the change altered no decision in 3,000 games.
 | V for opening placement at 0.5, fresh seeds 1,100,000+ | **52.2% ± 1.0%** vs PR #14, 10,000 games; 40 judge games, lowest clock left 4.87 s | yes (PR #16, current) |
 
 What we learned:
-1. **The heuristic is hard to beat by tweaking.** Thirteen variants all landed between 48.8% and 50.9%, and most changed no decision at all.
+1. **The heuristic is hard to beat by tweaking.** Fourteen variants all landed between 48.8% and 50.9%, and most changed no decision at all. Planning by expected turns to afford each goal, a more principled treatment of the dice, also stayed inside luck (49.0%), as did blocking the rival (50.2%).
 2. **The real gains came from new knowledge, not new weights.** The Longest Road race (+4–5 points) and the opening lookahead (+1) gave the agent things it didn't know before. The V blend (+1.7) and V in the opening (+2.2) work as learned corrections on top.
 3. **Under a 5 s clock, simulation doesn't pay.** It only helped with 30+ simulations per option, about 3× the clock. Within the clock it was flat even with perfect information (50.4%).
 4. **A learned value works as a correction, not a replacement.** Alone it lost badly (43.9%, and 21.8% with more features). More features, more data, TD(λ) and retraining on its own games all left it where it was.
@@ -614,7 +618,7 @@ What we learned:
 
 ### Limits
 
-- No lookahead over the rival: the agent doesn't block the rival's best spot or race them for it.
+- No lookahead over the rival. Simple blocking rules (settling on the spot the rival is heading for, steering roads away from contested spots) changed under 1.5% of decisions and gave nothing (49.7–50.2%), so they were left out.
 - The forward model for V changes only our side of the position (plus the bonuses), so V can't see how a build blocks the rival.
 - The robber ignores the rival's possible hidden VP cards.
 - The Longest Road count used in planning is simpler than the engine's exact rule (wrong in 2 of 9,216 checks). The exact version gave nothing (50.3%).
