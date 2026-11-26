@@ -308,6 +308,9 @@ class Belief:
                 best_info, best = entropy - noise, cell
         return best
 
+    def hunt_scores(self, hunt, target):
+        return hunt.copy()
+
     def action(self, observation):
         turn = observation["turn"]
         self.observe(observation)
@@ -346,7 +349,7 @@ class Belief:
                     self.last_predictive = None
         if action is None:
             # Hunt and frozen-target probabilities share the same cell score.
-            score = hunt.copy()
+            score = self.hunt_scores(hunt, target)
             score[self.damage] = -1.0
             if OFFENCE == "static":
                 score[self.misses >= 0] = -1.0

@@ -110,7 +110,8 @@ def pooled_timing(records):
     }
 
 
-def compare(agents, pairings, games, seed, workers, *, clock_scale=1.0, progress=None, fast_zoo=False):
+def compare(agents, pairings, games, seed, workers, *, clock_scale=1.0, progress=None,
+            fast_zoo=False, completed_pair=None):
     if games < 2 or games % 2:
         raise ValueError("Each pairing needs a positive even number of games for side swaps.")
     if workers < 1 or clock_scale <= 0:
@@ -127,8 +128,11 @@ def compare(agents, pairings, games, seed, workers, *, clock_scale=1.0, progress
     def collect(results):
         for pairing, result in results:
             records[pairing].extend(result)
-            if progress is not None and len(records[pairing]) == games:
-                progress(*pairing, games)
+            if len(records[pairing]) == games:
+                if completed_pair is not None:
+                    completed_pair(pairing, records[pairing])
+                if progress is not None:
+                    progress(*pairing, games)
 
     if workers == 1:
         collect(map(_match, jobs))
