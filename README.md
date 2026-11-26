@@ -197,3 +197,102 @@ earlier versions.
 
 Generative AI was used to assist with implementing and documenting the chess
 agent. The team reviewed the algorithms and can explain the code and results.
+
+## Battleship
+
+Agent: `battleship_agent.py`. How to run, test and reproduce everything: [`docs/BATTLESHIP_RUNBOOK.md`](docs/BATTLESHIP_RUNBOOK.md). Experiment reports: `results/battleship/`.
+
+### Problem formulation
+
+- **Hidden state:** each enemy ship's position (top-left cell and orientation) and which of its segments are damaged. Undamaged ships move one cell per turn, so the state changes between our observations.
+- **Observations:** only the results of our own shots (`MISS`, `HIT`, `SUNK` with its length), our two noisy sonar readings, and the damage our fleet has taken. We never see enemy moves or enemy misses.
+- **Actions:** place the fleet once. Then each turn, an optional one-cell move of an undamaged ship, plus a shot or a sonar scan.
+- **Objective:** destroy all 17 enemy segments first. If neither side finishes, segments destroyed, then ships sunk, decide the game. Offence means sinking fast, and defence means making the rival's hunt slow.
+
+### Algorithms
+
+**Constraints over hidden positions (CSP).** Each enemy ship is a variable. Its domain is its legal placements, precomputed with their cells and their one-move neighbours. The constraints are:
+- on the board and no overlap;
+- a hit ship's placement covers its hits;
+- a free ship cannot cover a damaged cell;
+- a miss rules out placements covering that cell, but only at the moment of the shot.
+
+`consistent_placements` enumerates only placements whose span can cover every required cell, and rejects blocked cells early (forward checking). When we hit, free-ship placements through that cell are pruned immediately (`refresh_legality`). Hits are assigned to ships by a beam search over non-overlapping hit-to-placement assignments (`target_map`). This keeps alternative explanations alive, so two touching ships are not mistaken for one.
+
+**What is known for certain.** A hit ship can never move again, so its placement is frozen. A `SUNK` report fixes that ship's length, and its footprint is the explanation most compatible with the other hits. A damaged cell never needs a second shot.
+
+**Transition model and belief filter (HMM-style).** For each ship length we keep a distribution over placements and run a Bayes filter every turn:
+1. **Predict:** with probability `q` the ship moves to a uniformly chosen legal neighbouring placement, otherwise it stays. The required `predict_ship_belief` implements this model on a grid of top-left cells.
+2. **Update:** a miss removes every placement through that cell, then we renormalise.
+
+Prediction lets probability flow back into old misses, so a miss stops being proof as time passes.
+
+The rival's movement rate and placement style are unknown and need not be random. So we run ten filters in parallel: `q` ∈ {0, 0.1, 0.3, 0.6, 1.0}, each under a uniform placement prior and an edge-heavy prior. Each filter is reweighted by Bayes' rule using the probability it gave to each shot result *before* seeing it, and a small floor stops one surprise from locking in a model.
+
+**Shot choice.** We shoot the cell with the highest probability of holding an undamaged segment, mixing the frozen-target hypotheses with the free ships' occupancy under the weighted models.
+
+**Sonar (Bayes rule and value of information).** We use the published sensor model, renormalised at board edges (`sonar_likelihood`, `sonar_posterior`). A reading updates every ship's distribution through the distribution of segment counts in the 3×3 region, built by convolving each ship's count distribution. We scan only when no hit is unresolved and the hunt map is flat: from our 13th turn, peak probability below 0.30 and below 2.25× the mean. The scan centre maximises expected information about the count.
+
+**Defence.**
+- **Placement:** sample 48 legal fleets and keep the one least exposed to a standard density shooter.
+- **Before our first damage:** step ships into cells that a shooter trusting its misses has probably already searched (`swept_move`). We cannot see enemy misses, so we simulate such a shooter to estimate this. That shooter then never looks there again.
+- **After damage:** move the ship that most reduces risk around the rival's recent hits.
+
+### Baseline against improved version
+
+Every comparison used the official engine through a simulator that reproduces the judge exactly (checked on 19 seeds). Seeds were matched, sides swapped, and all intervals are 95% Wilson intervals. Each version below was re-verified on seeds the experiment never used.
+
+| Version | Change | Result |
+|---|---|---|
+| Baseline | Classic placement-density shooter: misses are permanent | Mean turns to sink: 44.7 against still fleets, but 115 against 25% movers and 131 against always-moving fleets, and it often never finished |
+| v1 | Adaptive belief filter and conditional sonar | 45.3 / 59.3 / 64.0 turns. First of 6 candidates in a 36,400-game league |
+| v2 | Anti-density placement and damage-away movement | Tie head-to-head (50.6%). Worst case against an edge-first hunter: 57.2% → 68.8% |
+| v3 | Swept-cell movement | Head-to-head vs v2: **53.8%** [51.3, 56.2] (1,600 games). 12-opponent mean 84.7% → 89.0% |
+| v4 (submitted) | Edge-heavy prior models | Head-to-head vs v3: **56.9%** [54.7, 59.0] (2,000 games). 13-opponent mean 89.1% → 91.8%; worst opponent 69.5% → 79.2% |
+
+The 13 opponents include eight agents written to imitate likely classmate strategies:
+- hunt with parity;
+- density shooters that never move, move 25% of turns, or always move;
+- a `q = 0.25` filter with naive sonar;
+- a shooter whose misses decay;
+- edge-hugging placement;
+- clustered placement that evades after a hit.
+
+The submitted agent wins 79–97% against each of them over 600 games. Its gains over v3 are largest against edge-first hunters (+23.7 points) and edge-hugging fleets (+16.7). It costs about 1–2 points against centre-first or checkerboard shooters.
+
+Several ideas were tested and rejected because they tied or lost:
+- a single fixed `q`, and early sonar;
+- whole-fleet particle sampling, value-of-information sonar, lookahead targeting;
+- more compute for the same filter;
+- endgame-reserved sonar;
+- a judge-placement prior, which turned out to be within 0.6 points of uniform per cell.
+
+### Time and memory
+
+The filter is vectorised with NumPy. A game takes 0.1–0.25 s of the 5 s clock, the slowest turn is under 0.1 s, and peak memory is 33 MB. We imitated a slow Colab machine with the official judge in a Linux / Python 3.12 container, with the 2 GB limit enforced:
+- half a CPU: at most 0.39 s per game;
+- a quarter of a CPU: at most 1.63 s.
+
+A safety layer checks every answer:
+- below 1 s of clock, the filter is skipped and a cheap legal hunt-and-target shot is used;
+- any exception, off-board shot, illegal move or invalid placement is replaced by a legal answer, and an invalid placement is handed to the judge to place at random.
+
+An independent audit found no way to lose by a rule violation. It fixed three latent belief-tracking bugs that could only matter after a fallback turn, without changing normal play. The test suite covers:
+- the required functions against brute force and the engine;
+- the safety layer;
+- 120 full games against 30 opponents, with the safety layer made to re-raise errors (600 at `FUZZ_SCALE=5`);
+- 28 games through the official judge.
+
+All pass.
+
+### Limits
+
+- Free ships are modelled independently per length, so correlations between ships are only approximated.
+- The transition model assumes uniform random moves. A rival that moves with a purpose is matched only roughly by the closest mixture.
+- `swept_move` only helps against shooters that trust old misses, and gives nothing against ones that forget them.
+- Our weakest matchups are filter shooters with sonar (about 79–83%) and shooters whose misses decay (about 88%).
+- All opponents were written by us. Real teams may hunt in ways we did not test.
+- Most remaining turns go into finding the last one or two small ships, which takes about 15–20 shots even with exact inference.
+- With more time we would model purposeful rival movement and learn a rival's style across the moves of a game.
+
+Generative AI (Claude, and GPT models through Codex and Cursor) was used to help build the experiment harness and candidate agents, and to run and summarise experiments. The team reviewed the results, re-ran the key checks and can explain every algorithm.

@@ -7,9 +7,9 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-import teams.our_team.battleship_agent as agent  # noqa: E402
+import battleship_agent as agent  # noqa: E402
 
-SAMPLES = ROOT / "official_kit" / "docs" / "students" / "sample_observations"
+SAMPLES = ROOT / "docs" / "students" / "sample_observations"
 PLACEMENT = json.loads((SAMPLES / "battleship_placement.json").read_text())
 TURN = json.loads((SAMPLES / "battleship_turn.json").read_text())
 

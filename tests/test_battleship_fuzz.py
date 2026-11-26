@@ -14,7 +14,7 @@ Here it is instrumented so that any of these fails the test instead:
   * an invalid placement,
   * NaN/inf or negative mass in the belief state, model weights not summing to 1,
     negative ship counts.
-Games run through the official engine (official_kit/games/battleship/engine.py), so the
+Games run through the official engine (games/battleship/engine.py), so the
 official validator checks every action too. Observations go through a JSON round trip,
 exactly like the real judge pipe.
 """
@@ -34,7 +34,7 @@ from types import ModuleType
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-KIT = ROOT / "official_kit"
+KIT = ROOT
 sys.dont_write_bytecode = True
 sys.path[:0] = [str(KIT), str(ROOT)]
 
@@ -50,7 +50,7 @@ _spec = importlib.util.spec_from_file_location("_battleship_sim", ROOT / "lab/ba
 sim = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(sim)
 
-AGENT = Path(os.environ.get("BATTLESHIP_AGENT", ROOT / "teams/our_team/battleship_agent.py")).resolve()
+AGENT = Path(os.environ.get("BATTLESHIP_AGENT", ROOT / "battleship_agent.py")).resolve()
 SCALE = max(1, int(os.environ.get("FUZZ_SCALE", "1")))
 CONFIG = json.loads((KIT / "tournament_config.json").read_text())["battleship"]
 ZOO = ROOT / "lab/battleship/agents"

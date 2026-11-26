@@ -5,7 +5,7 @@
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PY="${1:-$ROOT/.venv/bin/python}"
-AGENT="${2:-teams/our_team/battleship_agent.py}"
+AGENT="${2:-battleship_agent.py}"
 SEEDS="${3:-2}"
 cd "$ROOT"
 OPPONENTS=(demo_a demo_b lab/battleship/agents/filter_adaptive_sonar_flat.py

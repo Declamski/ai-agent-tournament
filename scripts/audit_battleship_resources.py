@@ -23,7 +23,7 @@ import json, sys, time, random, resource, tracemalloc, importlib.util, copy
 from pathlib import Path
 ROOT = Path(sys.argv[1]); AGENT = Path(sys.argv[2]); MODE = sys.argv[3]; N = int(sys.argv[4])
 sys.dont_write_bytecode = True
-sys.path[:0] = [str(ROOT / "official_kit"), str(ROOT)]
+sys.path[:0] = [str(ROOT)]
 started = time.perf_counter()
 spec = importlib.util.spec_from_file_location("student_agent", AGENT)
 agent = importlib.util.module_from_spec(spec); spec.loader.exec_module(agent)
@@ -86,7 +86,7 @@ def probe(agent, mode, n=0):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("agent", nargs="?", default=str(ROOT / "teams/our_team/battleship_agent.py"))
+    parser.add_argument("agent", nargs="?", default=str(ROOT / "battleship_agent.py"))
     parser.add_argument("--games", type=int, default=100)
     args = parser.parse_args()
     agent = Path(args.agent).resolve()

@@ -4,7 +4,7 @@ from pathlib import Path
 from lab.battleship.tournament import compare, save
 
 A = "lab/battleship/exp_refine_a/agents/"
-TEAM = "teams/our_team/battleship_agent.py"
+TEAM = "battleship_agent.py"
 CANDS = sys.argv[1].split(",")
 STAGE = sys.argv[2]
 OUT = Path("results/battleship/exp_refine_a")

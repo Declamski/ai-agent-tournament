@@ -5,7 +5,7 @@ import numpy as np
 from lab.battleship.sim import game
 
 A = "lab/battleship/exp_refine_a/agents/"
-VARS = {"team": "teams/our_team/battleship_agent.py"}
+VARS = {"team": "battleship_agent.py"}
 VARS.update({n: A + n + ".py" for n in sys.argv[3:]})
 OPPS = {n: f"lab/battleship/agents/{n}.py" for n in ("never_moving", "always_moving", "edge_only")}
 OPPS["demo_a"] = "demo_a"

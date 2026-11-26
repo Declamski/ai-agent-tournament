@@ -16,7 +16,7 @@ from types import ModuleType
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-KIT = ROOT / "official_kit"
+KIT = ROOT
 OUTPUT = ROOT / "results/battleship/lab"
 
 # The repository also has a legacy games/ and tournament/. Select the kit.

@@ -14,7 +14,7 @@ def main():
     parser.add_argument("--seed", type=int, required=True, help="Match seed")
     args = parser.parse_args()
 
-    kit = Path(__file__).resolve().parents[1] / "official_kit"
+    kit = Path(__file__).resolve().parents[1]
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(kit))
     from tournament import run_game

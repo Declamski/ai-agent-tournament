@@ -9,10 +9,10 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode = True
-sys.path[:0] = [str(ROOT / "official_kit"), str(ROOT)]
+sys.path[:0] = [str(ROOT)]
 
 from games.battleship.engine import sonar_distribution, sonar_region
-from teams.our_team.battleship_agent import (
+from battleship_agent import (
     consistent_placements,
     placements_for_length,
     predict_ship_belief,

@@ -1,11 +1,11 @@
 """How far is the judge's random placement from independent-uniform per-length marginals?
-Samples the engine's own random_placements (official_kit engine) and writes per-length
+Samples the engine's own random_placements (official engine) and writes per-length
 placement frequencies to results/battleship/exp_refine_a/judge_prior.npz."""
 import sys
 from pathlib import Path
 import numpy as np
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "official_kit"))
+sys.path.insert(0, str(ROOT))
 from games.battleship.engine import BattleshipGame, FLEET  # noqa: E402
 
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 200000

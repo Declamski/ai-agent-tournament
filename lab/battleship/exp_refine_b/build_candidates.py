@@ -8,7 +8,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 ROOT = HERE.parents[2]
-BASE = (ROOT / "teams/our_team/battleship_agent.py").read_text()
+BASE = (ROOT / "battleship_agent.py").read_text()
 OUT = HERE / "agents"
 OUT.mkdir(exist_ok=True)
 

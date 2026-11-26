@@ -14,7 +14,7 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
-KIT = ROOT / "official_kit"
+KIT = ROOT
 DEFAULT_OPPONENTS = [
     "demo_a",
     "lab/battleship/agents/lab_best.py",

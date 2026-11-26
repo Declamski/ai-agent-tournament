@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 from lab.battleship.sim import game
 
-TEAM = "teams/our_team/battleship_agent.py"
+TEAM = "battleship_agent.py"
 OPPS = {
     "self": TEAM,
     "density_static": "lab/battleship/agents/density_static.py",
