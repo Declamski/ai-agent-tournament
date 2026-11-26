@@ -1,0 +1,5 @@
+NOT IMPLEMENTED  Battleship  Constraints over hidden ship positions  consistent_placements is not implemented
+NOT IMPLEMENTED  Battleship  Bayesian update from noisy sonar        sonar_posterior is not implemented
+NOT IMPLEMENTED  Battleship  Transition model / belief prediction    predict_ship_belief is not implemented
+
+0/3 requirements pass.

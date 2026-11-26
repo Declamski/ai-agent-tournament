@@ -1,0 +1,47 @@
+{
+  "game": "battleship",
+  "winner": "B",
+  "reason": "timeout",
+  "score": {
+    "A": "0 hits, 0 sunk",
+    "B": "0 hits, 0 sunk"
+  },
+  "incidents": [
+    {
+      "side": "A",
+      "kind": "timeout",
+      "detail": "no answer within 5.00 s"
+    }
+  ],
+  "seed": 1202184214,
+  "duration_s": 5.09,
+  "details": {
+    "first_player": "A",
+    "turns": 0,
+    "events": [],
+    "frames": [
+      {
+        "a": ".S.........S.................................SSSSS........S.S.......S.SSSS....S.S.......S...........",
+        "b": ".S......S..S......S..S......S..S........................S.S....SS.S.S.......S.S.......S.........S...",
+        "text": "Fleets placed"
+      }
+    ],
+    "clock_left_s": {
+      "A": 0.0,
+      "B": 5.0
+    }
+  },
+  "points": {
+    "B": 1.0,
+    "A": 0.0
+  },
+  "names": {
+    "A": "timeout",
+    "B": "demo_a"
+  },
+  "match_seed": 42,
+  "logs": {
+    "A": "fixture: sleeping longer than the decision clock\n",
+    "B": ""
+  }
+}

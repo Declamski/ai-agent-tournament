@@ -1,0 +1,38 @@
+[
+  {
+    "seed": 901,
+    "agents": [
+      "lab/battleship/agents/filter_adaptive_sonar_early.py",
+      "lab/battleship/agents/always_moving.py"
+    ],
+    "turns": 88,
+    "differences": []
+  },
+  {
+    "seed": 902,
+    "agents": [
+      "lab/battleship/agents/always_moving.py",
+      "lab/battleship/agents/filter_adaptive_sonar_early.py"
+    ],
+    "turns": 70,
+    "differences": []
+  },
+  {
+    "seed": 903,
+    "agents": [
+      "lab/battleship/agents/filter_adaptive_sonar_early.py",
+      "lab/battleship/agents/always_moving.py"
+    ],
+    "turns": 57,
+    "differences": []
+  },
+  {
+    "seed": 904,
+    "agents": [
+      "lab/battleship/agents/always_moving.py",
+      "lab/battleship/agents/filter_adaptive_sonar_early.py"
+    ],
+    "turns": 151,
+    "differences": []
+  }
+]

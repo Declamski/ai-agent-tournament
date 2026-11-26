@@ -1,0 +1,15 @@
+lab_best vs lab_alternative · 1200 games
+lab_best vs lab_mixed · 1200 games
+lab_alternative vs lab_mixed · 1200 games
+lab_best vs always_moving · 1200 games
+lab_best vs never_moving · 1200 games
+lab_best vs edge_only · 1200 games
+lab_best vs density_static · 1200 games
+lab_alternative vs always_moving · 1200 games
+lab_alternative vs never_moving · 1200 games
+lab_alternative vs edge_only · 1200 games
+lab_alternative vs density_static · 1200 games
+lab_mixed vs always_moving · 1200 games
+lab_mixed vs never_moving · 1200 games
+lab_mixed vs edge_only · 1200 games
+lab_mixed vs density_static · 1200 games

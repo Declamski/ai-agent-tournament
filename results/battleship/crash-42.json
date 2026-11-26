@@ -1,0 +1,47 @@
+{
+  "game": "battleship",
+  "winner": "B",
+  "reason": "crash",
+  "score": {
+    "A": "0 hits, 0 sunk",
+    "B": "0 hits, 0 sunk"
+  },
+  "incidents": [
+    {
+      "side": "A",
+      "kind": "crash",
+      "detail": "process ended unexpectedly\nfixture: exiting during a turn\n"
+    }
+  ],
+  "seed": 1202184214,
+  "duration_s": 0.07,
+  "details": {
+    "first_player": "A",
+    "turns": 0,
+    "events": [],
+    "frames": [
+      {
+        "a": ".S.........S.................................SSSSS........S.S.......S.SSSS....S.S.......S...........",
+        "b": ".S......S..S......S..S......S..S........................S.S....SS.S.S.......S.S.......S.........S...",
+        "text": "Fleets placed"
+      }
+    ],
+    "clock_left_s": {
+      "A": 5.0,
+      "B": 5.0
+    }
+  },
+  "points": {
+    "B": 1.0,
+    "A": 0.0
+  },
+  "names": {
+    "A": "crash",
+    "B": "demo_a"
+  },
+  "match_seed": 42,
+  "logs": {
+    "A": "fixture: exiting during a turn\n",
+    "B": ""
+  }
+}
