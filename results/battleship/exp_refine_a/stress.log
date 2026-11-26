@@ -1,0 +1,4 @@
+team {'demo_a': 0.968, 'always_moving': 0.932, 'never_moving': 0.943, 'edge_only': 0.89, 'clustered': 0.93, 'density_static': 0.9, 'hunt_target_checkerboard': 0.925, 'edge_counter': 0.688} mean 0.8969
+sonar_late {'demo_a': 0.968, 'always_moving': 0.895, 'never_moving': 0.92, 'edge_only': 0.853, 'clustered': 0.915, 'density_static': 0.882, 'hunt_target_checkerboard': 0.922, 'edge_counter': 0.57} mean 0.8656
+sonar_split {'demo_a': 0.988, 'always_moving': 0.92, 'never_moving': 0.912, 'edge_only': 0.858, 'clustered': 0.938, 'density_static': 0.91, 'hunt_target_checkerboard': 0.935, 'edge_counter': 0.65} mean 0.8888
+kscale_c {'demo_a': 0.963, 'always_moving': 0.895, 'never_moving': 0.925, 'edge_only': 0.882, 'clustered': 0.925, 'density_static': 0.868, 'hunt_target_checkerboard': 0.92, 'edge_counter': 0.637} mean 0.8769
