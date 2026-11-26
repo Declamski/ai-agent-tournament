@@ -5,8 +5,9 @@
 - Declan van Dam
 - Will Kaspersen
 - Rodrigo Blanco
-- Allawi
-- javocruz
+- Ali
+- Javi
+- Nicolas
 
 ## Algorithms implemented
 
@@ -15,7 +16,7 @@
 | Road Trip | Uniform-cost search (Dijkstra); A\* with a Haversine heuristic; shortest-path insertion that avoids used cities; simulated annealing over 2-opt, or-opt and swap moves, then hill-climbing polish | `roadtrip_agent.py`: `ucs`, `astar`, `_anneal`, `_polish`, `local_search`, `solve` |
 | Chess | Material + piece-square evaluation with endgame mop-up; negamax alpha-beta with quiescence search, check extension, MVV-LVA and killer move ordering, iterative deepening | `chess_agent.py`: `evaluate_board`, `Searcher.negamax`, `Searcher.quiescence`, `Searcher.move_order_key`, `choose_move`; judge versions `evaluate`, `minimax`, `alphabeta` |
 | Battleship | CSP over hidden ship placements with forward checking; beam search assigning hits to ships; Bayes filter (predict + update) per ship length; a mixture of 10 filters reweighted by Bayes' rule; Bayesian sonar update with value of information; defensive placement and movement | `battleship_agent.py`: `consistent_placements`, `target_map`, `predict_ship_belief`, `sonar_likelihood`, `sonar_posterior`, `swept_move` |
-| Catan | Goal-based planning with preconditions and effects; rival hand inference from the public log; Longest Road race; opening lookahead in snake order; parameter tuning by self-play (hill climbing); tabular Q-learning over goals; learned linear position value (logistic regression) with one-step lookahead | `my_team/catan_agent.py`: `_Tracker`, `_goal_options`, `_choose_goal`, `_score_play`, `_road_race_score`, `_opening_value`, `goal_state`, `_goal_advantages`, `position_value`, `_value_choice`; required `state_features`, `action_value`, `q_update`, `heuristic_policy`. Training: `my_team/train_catan.py`, `my_team/train_value_catan.py` |
+| Catan | Goal-based planning with preconditions and effects; rival hand inference from the public log; Longest Road race; opening lookahead in snake order; parameter tuning by self-play (hill climbing); tabular Q-learning over goals; learned linear position value (logistic regression) with one-step lookahead | `my_team/catan_agent.py`: `_Tracker`, `_goal_options`, `_choose_goal`, `_score_play`, `_road_race_score`, `_opening_value`, `goal_state`, `_goal_advantages`, `_v_features`, `_v_after`, `_best_with_value`; required `state_features`, `action_value`, `q_update`, `heuristic_policy`. Training: `my_team/train_catan.py`, `my_team/train_value_catan.py` |
 
 ## Training
 
@@ -23,8 +24,8 @@
 - **Catan:** three offline steps, all stored inside `catan_agent.py`. Nothing is trained during a match. `python my_team/train_catan.py --write` runs the first two and writes them into the `LEARNED` block.
   1. **Parameter tuning by self-play (hill climbing).** Each round multiplies 3 of the 24 numbers by a random factor between 0.7 and 1.35. The change is kept only if the new version beats the current one by more than a margin, over paired games (each seed played from both seats). Script defaults: 40 rounds, 150 seeds per test, 3% margin. The stored `PARAMS` differ from the hand-set `BASE_PARAMS` in 3 numbers: sheep weight 0.8 → 0.939, new-resource bonus 1.5 → 1.644, trade-completes-goal score 75 → 71.2.
   2. **Tabular Q-learning over goals,** against demo A and against our own baseline, with ε-greedy exploration (default ε = 0.15), α = 0.1, γ = 0.95, default 8,000 games. The stored table has 1,442 (state, goal) entries.
-  3. **Learned position value V(s):** `python my_team/train_value_catan.py my_team/catan_agent.py <games> --write` plays self-play games from seed 300,000, labels every turn position by who won, fits 29 weights by L2 logistic regression (132k positions for the stored weights), and rewrites only the `VALUE WEIGHTS` block.
-  - Training uses seeds from 100,000 up (tuning from 200,000, V from 300,000). Every evaluation in this README uses other seeds.
+  3. **Learned position value V(s):** `python my_team/train_value_catan.py my_team/catan_agent.py <games> --write` plays self-play games, labels every position by who won, fits the weights by L2 logistic regression and rewrites only the `VALUE WEIGHTS` block. The stored weights come from 40,000 games (seeds 0–39,999, 1.34M positions).
+  - The head-to-head benchmarks in this README use seeds from 500,000 up, which no training run used.
 
 ## Tests
 
@@ -56,7 +57,7 @@ Games played, by challenge (details in each section):
 | Road Trip | `demo_a`, `demo_b` in the professor harness | 1 instance | 13,599 km vs 17,490 km and 21,265 km |
 | Chess | `baselines/chess_baseline.py` (seeds 1–50), `demo` (seeds 1–25) | 100 + 50 | 98.5–1.5 vs the baseline, 50–0 vs `demo` |
 | Battleship | 13 opponents (8 imitate likely classmate strategies), plus head to head between versions | 600 per opponent; 1,600 to 2,000 per version comparison | 79–97% per opponent; 56.9% vs the previous version |
-| Catan | demo A, demo B, our own baseline and earlier versions | 1,000 to 10,000 per comparison | 87.4% vs demo A, 100% vs demo B, 58.4% vs our baseline |
+| Catan | demo A, demo B, our own baseline and earlier versions | 1,000 to 10,000 per comparison | 89.4% vs demo A, 100% vs demo B, 60.5% vs our baseline |
 
 ## Dependencies and known limitations
 
@@ -469,14 +470,14 @@ The cost of each goal is a precondition on the hand (`_goal_options`, `_deficit`
 2. A learned value for each (state, goal) pair, `Q[goal_state, goal]`.
 3. **Longest Road race** (`_longest_road`, `_road_race_score`): our longest trail is recomputed with each candidate road, stopping at rival buildings. A road that takes Longest Road scores like a settlement (97), and 1000 if it wins the game. A road that gets within 1 of the rival's Longest Road scores 30.
 4. **Opening lookahead in snake order** (`_opening_value`): the first settlement is scored together with the best second spot still open after the rival's picks in between.
-5. **A learned position value with one step of lookahead** (`value_features`, `position_value`, `_after`, `_value_choice`). See below.
+5. **A learned position value with one step of lookahead**, in play and in the opening. See below.
 6. If anything throws or returns an illegal id, `act` falls back to the plain advanced score, then to the baseline, then to the first legal action.
 
 **Learned position value V(s) (linear function approximation).**
-- `V(s) = sigmoid(w · φ(s))` estimates our chance of winning from a position. φ(s) has 29 features: VP and the VP gap, production per resource, number of resource types, rival production, hand (capped), over 7 cards, city or settlement affordable, development cards, the Largest Army and Longest Road races, spots ready, pieces, and ports.
-- **Training:** self-play with the agent in both seats. Every `play_turn` position is labelled 1, 0.5 or 0 by who went on to win, and the weights are fitted by L2-regularised logistic regression (132k positions, seeds from 300,000).
-- **Use:** in `play_turn`, each build, buy, bank trade and END_TURN is applied to our own side of the position by a small forward model (`_after`: costs, pieces, VP, road length). Its change in V is added to the planner's score: `score + 0.3 × 100 × (V(after) − V(now))`. The planner's pick stands when its top action is ROLL, a development-card play, or a winning move.
-- V is a correction, not a replacement: V alone as the decision rule loses badly (43.9%).
+- `V(s) = sigmoid(w · φ(s))` estimates our chance of winning from a position (`_v_features`, `_v_value`). φ(s) has 46 features plus a bias: VP of both sides, production per resource and the rival's production, resource variety, hand size and cards over 7, cards missing for each build, the rival's cards and how close the tracker says it is to a build, development cards held and played, the Largest Army and Longest Road races, pieces on the board, spot and city room, the road-plan target, ports, the round, and whether we have rolled.
+- **Training:** 40,000 self-play games with the agent in both seats (seeds 0–39,999; half of them take a random action at 5% of decisions). Every position, 1.34M in total, is labelled 1, 0.5 or 0 by who went on to win, and the weights are fitted by L2-regularised logistic regression. Validation log-loss is 0.505, against 0.518 for the first, 29-feature version.
+- **Use:** in `play_turn` and in the opening placement, each build, buy, bank trade and END_TURN is applied to the position by a small forward model (`_v_after`: costs, pieces, VP, road length and the bonuses). Its change in V is added to the planner's score: `score + 0.5 × 100 × (V(after) − V(now))` (`_best_with_value`). The planner's pick stands when its top action is ROLL, a development-card play, or a winning move.
+- V is a correction, not a replacement: V alone as the decision rule loses badly (43.9%). The 46 features alone gave nothing over the 29 in play (50.0%). The gain of the current version comes from using V in the opening.
 
 **The learned MDP abstraction (goal Q-table):**
 - **State** (`goal_state`): my VP (0–6); rival VP band (0–2, 3–4, 5+); settlement spot ready (0/1); wheat + ore production band; wood + brick production band; rival one card or less from a build (0/1).
@@ -495,16 +496,16 @@ The cost of each goal is a precondition on the hand (`_goal_options`, `_deficit`
 - **Fresh-seed confirmation:** a change that passes is re-run on seeds no earlier run touched (700,000+, 800,000+, 900,000+, 1,000,000+). Two candidates passed the first gate and then fell inside luck on fresh seeds, so this step mattered.
 - **Screening many settings:** when several weights were tried (the V blend weights, the opening weights), the best was picked on one seed set and confirmed on a separate, untouched one, so the pick isn't luck from trying many.
 - **Ceilings before building:** for search ideas, we first ran an offline "cheat" version that simulates from the true game state, hidden cards included. If even that couldn't win within the clock, the real version wasn't built.
-- **The real judge:** each merged change was also played through the professor's `run_game` with the clock enforced (for example 40 games for PR #14, lowest clock left 4.90 s of 5), and `check_requirements` was re-run.
+- **The real judge:** each merged change was also played through the professor's `run_game` with the clock enforced (for example 40 games each for PR #14 and PR #16, lowest clock left 4.87 s of 5), and `check_requirements` was re-run.
 
 ### Baseline against improved version
 
-Current agent (PR #14), seeds from 500,000:
+Current agent (PR #16), seeds from 500,000:
 
 | Matchup | Games | Win rate of the first |
 |---|---|---|
-| Advanced (`act`) vs baseline (`heuristic_policy`) | 3,000 | **58.4% ± 1.8%** |
-| Advanced vs demo A | 3,000 | 87.4% ± 1.2% |
+| Advanced (`act`) vs baseline (`heuristic_policy`) | 3,000 | **60.5% ± 1.7%** |
+| Advanced vs demo A | 3,000 | 89.4% ± 1.1% |
 | Advanced vs demo B (random) | 1,000 | 100% |
 | Baseline vs demo A | 3,000 | 84.4% ± 1.3% |
 
@@ -515,7 +516,8 @@ How the version history got there:
 | v1 (PR #2) | Goal planner, robber, required functions, empty Q-table | 83/100 vs demo A, 100/100 vs demo B |
 | v2 (PR #3) | Rival tracker, tuned `PARAMS`, Q-table over goals | 53.1% vs its baseline over 1,000 games; the Q-table's own effect 50.0% |
 | v3 (PR #7) | Longest Road race, opening lookahead, safer fallback | **54.3% ± 1.4%** vs v2 over 5,000 games |
-| v4 (PR #14, current) | Learned V(s) blended into action choice | **51.7% ± 1.0%** vs v3 over 10,000 fresh games; 52.4% ± 1.8% on another 3,000 |
+| v4 (PR #14) | Learned V(s), 29 features, blended into action choice | **51.7% ± 1.0%** vs v3 over 10,000 fresh games; 52.4% ± 1.8% on another 3,000 |
+| v5 (PR #16, current) | V with 46 features, also used for opening placement | **52.2% ± 1.0%** vs v4 over 10,000 fresh games |
 
 #### Everything we tested
 
@@ -580,15 +582,15 @@ None kept. Exactly 50.0% means the change altered no decision in 3,000 games.
 | Blend 0.3, re-run for PR #14 (900,000+) | 52.4% ± 1.8%, 3,000 games | yes |
 | PR #14 with the blend switched off (1,000,000+) | 48.7% ± 1.8%, 3,000 games | confirms the blend again |
 | V retrained on PR #14's own games (260k positions, one step of policy iteration) | 49.9% ± 1.8% vs PR #14 | no |
-| V with 46 features (adds hand deficits, rival threat, road plan, rolled flag), 1.34M positions, blend 0.3 / 1.0 | 50.0% / 49.5% vs PR #14 | no |
+| V with 46 features (adds hand deficits, rival threat, road plan, rolled flag), 1.34M positions, play turns only, blend 0.3 / 1.0 | 50.0% / 49.5% vs PR #14 | not alone: kept only with the opening use below |
 | Same, weights from TD(λ = 0.8) instead of outcome regression | 49.8% vs PR #14 | no |
 | V also used to place the robber | 50.4% vs PR #14 | no |
 | V also used for opening placement, weight 0.05 / 0.2 / 0.5 / 1.5 (screen, 1,000,000+) | 49.8 / 50.6 / 51.9 / 49.7%, 3,000 games each | 0.5 to confirmation |
-| V for opening placement at 0.5, fresh seeds 1,100,000+ | **52.2% ± 1.0%** vs PR #14, 10,000 games; 40 judge games, lowest clock left 4.87 s | yes (PR #16) |
+| V for opening placement at 0.5, fresh seeds 1,100,000+ | **52.2% ± 1.0%** vs PR #14, 10,000 games; 40 judge games, lowest clock left 4.87 s | yes (PR #16, current) |
 
 What we learned:
 1. **The heuristic is hard to beat by tweaking.** Thirteen variants all landed between 48.8% and 50.9%, and most changed no decision at all.
-2. **The real gains came from new knowledge, not new weights.** The Longest Road race (+4–5 points) and the opening lookahead (+1) gave the agent things it didn't know before. The V blend (+1.7) works as a learned correction on top.
+2. **The real gains came from new knowledge, not new weights.** The Longest Road race (+4–5 points) and the opening lookahead (+1) gave the agent things it didn't know before. The V blend (+1.7) and V in the opening (+2.2) work as learned corrections on top.
 3. **Under a 5 s clock, simulation doesn't pay.** It only helped with 30+ simulations per option, about 3× the clock. Within the clock it was flat even with perfect information (50.4%).
 4. **A learned value works as a correction, not a replacement.** Alone it lost badly (43.9%, and 21.8% with more features). More features, more data, TD(λ) and retraining on its own games all left it where it was.
 5. **The goal Q-table is neutral.** It changes the goal in about 3.7% of turns, more weight makes the agent slightly worse, and switching it off gives 50.2%. With dice and hidden cards, each (state, goal) value is very noisy, and the planner already ranks goals well. It stays at weight 1, where it can't hurt.
@@ -596,15 +598,15 @@ What we learned:
 
 ### Time and memory
 
-- No deep search: arithmetic over the 54 nodes plus one step of lookahead with V. The slowest of 3,000 games used 0.11 s of thinking out of the 5 s clock. Through the real judge, the lowest clock left in 40 games was 4.90 s.
+- No deep search: arithmetic over the 54 nodes plus one step of lookahead with V. The slowest of 3,000 games used 0.13 s of thinking out of the 5 s clock. Through the real judge, the lowest clock left in 40 games was 4.87 s.
 - The board model is built once per game. The tracker replays only the log entries it hasn't seen yet.
 - Below 0.2 s left, the agent returns the first legal action. Any exception falls back through the plain score and the baseline to a legal action.
-- The Q-table (1,442 entries), the parameters and the 29 V weights are stored inside the file. The whole file is about 96 KB.
+- The Q-table (1,442 entries), the parameters and the 47 V weights are stored inside the file. The whole file is about 100 KB.
 
 ### Limits
 
 - No lookahead over the rival: the agent doesn't block the rival's best spot or race them for it.
-- The forward model for V changes only our own side of the position, so V can't see how a build affects the rival.
+- The forward model for V changes only our side of the position (plus the bonuses), so V can't see how a build blocks the rival.
 - The robber ignores the rival's possible hidden VP cards.
 - The Longest Road count used in planning is simpler than the engine's exact rule (wrong in 2 of 9,216 checks). The exact version gave nothing (50.3%).
 - The goal Q-table barely matters, and V stopped improving with more features or data. A reward based on how many turns we win by, or a non-linear value, would be the next things to try.
