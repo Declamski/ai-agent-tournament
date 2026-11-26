@@ -4,8 +4,9 @@ Offence: belief filter over enemy ship placements with an explicit transition mo
 run under several movement-rate hypotheses (q) that are Bayes-weighted by how well
 each predicted our observed shot results. Sonar is used only when the hunt map is flat.
 Defence: anti-density placement (lowest standard density exposure of 48 sampled
-legal fleets); random ship moves until first damage, then move the ship that most
-reduces risk around recent enemy hits.
+legal fleets). Until first damage, step toward cells that a miss-trusting density
+shooter has probably already fired at (swept_move); after damage, move the ship
+that most reduces risk around recent enemy hits.
 
 Selected by the experiments in lab/battleship (results/battleship/lab/REPORT.md and
 results/battleship/exp_defence/REPORT.md). Strategy code is generated from
@@ -542,6 +543,58 @@ def anti_density_placement(observation):
     ]
 
 
+_SWEPT = None
+
+
+def _swept_map(size, lengths, horizon=90, runs=6):
+    """S[t][cell]: chance a permanent-miss density shooter has fired at cell within t shots."""
+    masks = []
+    for length in lengths:
+        entries = locations(size, length)
+        mask = np.zeros((len(entries), size * size))
+        for i, entry in enumerate(entries):
+            mask[i, list(entry[3])] = 1.0
+        masks.append(mask)
+    rng = random.Random(12345)
+    swept = np.zeros((horizon + 1, size * size))
+    for _ in range(runs):
+        shot = np.zeros(size * size)
+        for t in range(1, horizon + 1):
+            score = np.zeros(size * size)
+            for mask in masks:
+                score += ((mask @ shot) == 0) @ mask
+            score[shot > 0] = -1.0
+            best = np.flatnonzero(score >= score.max() - 1e-9)
+            shot[int(rng.choice(list(best)))] = 1.0
+            swept[t] += shot / runs
+    return swept
+
+
+def swept_move(observation, moves):
+    """Before any damage: step toward cells already likely shot (and missed) by a density shooter."""
+    global _SWEPT
+    size = observation["board_size"]
+    ships = {ship["ship"]: ship for ship in observation["my_ships"]}
+    if _SWEPT is None:
+        _SWEPT = _swept_map(size, tuple(ship["length"] for ship in ships.values()))
+    enemy_actions = observation["turn"] - len(observation["my_shots"]) - len(observation["my_sonar"])
+    k = max(0, min(enemy_actions, len(_SWEPT) - 5))
+    safe, soon = _SWEPT[k], _SWEPT[k + 4] - _SWEPT[k]
+
+    def value(row, col):
+        return safe[row * size + col] - 2.0 * soon[row * size + col]
+
+    best, best_gain = None, 0.02
+    for move in moves:
+        cells = ships[move["ship"]]["cells"]
+        dr, dc = DIRECTIONS[move["direction"]]
+        gain = sum(value(r + dr, c + dc) - value(r, c) for r, c in cells) / len(cells)
+        gain += random.uniform(-0.01, 0.01)
+        if gain > best_gain:
+            best, best_gain = move, gain
+    return best if best is not None else random.choice(moves)
+
+
 def experiment_move(observation, policy):
     moves = observation["legal_moves"]
     if not moves:
@@ -555,7 +608,7 @@ def experiment_move(observation, policy):
     density = standard_density(size, tuple(ship["length"] for ship in ships.values()))
     received = observation["damage_received"][-7:]
     if policy == "damage_away" and not received:
-        return random.choice(moves)
+        return swept_move(observation, moves)
 
     @lru_cache(maxsize=None)
     def damage_risk(row, col):
