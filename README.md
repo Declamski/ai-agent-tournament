@@ -1,4 +1,69 @@
-# ai-agent-tournament
+# TODO: team name
+
+## Members
+
+- TODO: full names of every member (4 to 6 people). GitHub accounts on this repo: Declamski (Declan), kaspersen-will (wil), javocruz.
+
+## Algorithms implemented
+
+| Challenge | Algorithms | Where in the file |
+|---|---|---|
+| Road Trip | Uniform-cost search (Dijkstra); A\* with a Haversine heuristic; shortest-path insertion that avoids used cities; simulated annealing over 2-opt, or-opt and swap moves, then hill-climbing polish | `roadtrip_agent.py`: `ucs`, `astar`, `_anneal`, `_polish`, `local_search`, `solve` |
+| Chess | Material + piece-square evaluation with endgame mop-up; negamax alpha-beta with quiescence search, check extension, MVV-LVA and killer move ordering, iterative deepening | `chess_agent.py`: `evaluate_board`, `Searcher.negamax`, `Searcher.quiescence`, `Searcher.move_order_key`, `choose_move`; judge versions `evaluate`, `minimax`, `alphabeta` |
+| Battleship | CSP over hidden ship placements with forward checking; beam search assigning hits to ships; Bayes filter (predict + update) per ship length; a mixture of 10 filters reweighted by Bayes' rule; Bayesian sonar update with value of information; defensive placement and movement | `battleship_agent.py`: `consistent_placements`, `target_map`, `predict_ship_belief`, `sonar_likelihood`, `sonar_posterior`, `swept_move` |
+| Catan | Goal-based planning with preconditions and effects; rival hand inference from the public log; Longest Road race; opening lookahead in snake order; parameter tuning by self-play (hill climbing); tabular Q-learning over goals | `my_team/catan_agent.py`: `_Tracker`, `_goal_options`, `_choose_goal`, `_score_play`, `_road_race_score`, `_opening_value`, `goal_state`, `_goal_advantages`; required `state_features`, `action_value`, `q_update`, `heuristic_policy`. Training: `my_team/train_catan.py` |
+
+## Training
+
+- **Road Trip, Chess, Battleship:** nothing is learned. Their numbers are hand-set or picked by the experiments described in their sections.
+- **Catan:** `python my_team/train_catan.py --write` runs two offline steps and writes both results into the `LEARNED` block of `catan_agent.py`. Nothing is trained during a match.
+  1. **Parameter tuning by self-play (hill climbing).** Each round multiplies 3 of the 24 numbers by a random factor between 0.7 and 1.35. The change is kept only if the new version beats the current one by more than a margin, over paired games (each seed played from both seats). Script defaults: 40 rounds, 150 seeds per test, 3% margin. The stored `PARAMS` differ from the hand-set `BASE_PARAMS` in 3 numbers: sheep weight 0.8 → 0.939, new-resource bonus 1.5 → 1.644, trade-completes-goal score 75 → 71.2.
+  2. **Tabular Q-learning over goals,** against demo A and against our own baseline, with ε-greedy exploration (default ε = 0.15), α = 0.1, γ = 0.95, default 8,000 games. The stored table has 1,442 (state, goal) entries.
+  - Training uses seeds from 100,000 up (tuning from 200,000). Every evaluation in this README uses other seeds.
+  - TODO: the exact settings and wall-clock time of the run that wrote the stored table are not recorded in the repo. Fill in, or re-run with recorded settings.
+
+## Tests
+
+`check_requirements` on the four agent files from `main` (commit `24e8457`), copied into one folder:
+
+```
+PASS             Road Trip   Uniform-cost search / Dijkstra          optimal on 8 city pairs, 392 nodes expanded
+PASS             Road Trip   A* with a geographic heuristic          optimal on 8 city pairs, 184 nodes expanded
+PASS             Road Trip   A* expands no more nodes than UCS       A* 184 vs UCS 392
+PASS             Road Trip   Local search / optimization             tour improved from 16810 to 7480
+PASS             Chess       Heuristic evaluation function           ranks material correctly from White's point of view
+PASS             Chess       Minimax with alpha-beta pruning         same value as minimax with fewer nodes on 4 positions
+PASS             Chess       Depth-limited search                    depth 1 visits 32 nodes, depth 2 visits 128
+PASS             Battleship  Constraints over hidden ship positions  all placements found on 4 constraint sets
+PASS             Battleship  Bayesian update from noisy sonar        Bayes update exact on 3 cases
+PASS             Battleship  Transition model / belief prediction    belief correctly propagated through the transition model
+PASS             Catan       State abstraction                       5 distinct abstract states from 6 observations
+PASS             Catan       Value estimate for actions              a finite value for every legal action tested
+PASS             Catan       Q-learning update                       matches the Q-learning update rule
+PASS             Catan       Baseline heuristic policy               always returns a legal action
+
+14/14 requirements pass.
+```
+
+Games played, by challenge (details in each section):
+
+| Challenge | Rivals | Games | Result |
+|---|---|---|---|
+| Road Trip | `demo_a`, `demo_b` in the professor harness | 1 instance | 13,599 km vs 17,490 km and 21,265 km |
+| Chess | `baselines/chess_baseline.py` (seeds 1–50), `demo` (seeds 1–25) | 100 + 50 | 98.5–1.5 vs the baseline, 50–0 vs `demo` |
+| Battleship | 13 opponents (8 imitate likely classmate strategies), plus head to head between versions | 600 per opponent; 1,600 to 2,000 per version comparison | 79–97% per opponent; 56.9% vs the previous version |
+| Catan | demo A, demo B, our own baseline and earlier versions | 1,000 to 5,000 per comparison | 86.3% vs demo A, 100% vs demo B, 56.0% vs our baseline |
+
+TODO: a full match in Colab against `demo_a` with the real limits, run on the final zip.
+
+## Dependencies and known limitations
+
+- `chess_agent.py` imports `chess` (python-chess), only for the rules. `battleship_agent.py` imports `numpy`. `roadtrip_agent.py` and `catan_agent.py` use only the standard library.
+- The Catan offline tools (`train_catan.py`, `compare_catan.py`) import the course's `games.catan.engine` and are never run in a match.
+- Known weaknesses are listed under "Limits" in each section. The biggest ones: chess searches only depth 2 to 3, Battleship models rival movement as random, and the Catan learned Q-table barely changes play.
+
+# Technical explanation
+
 
 ## European Road Trip
 
@@ -362,3 +427,137 @@ All pass.
 - With more time we would model purposeful rival movement and learn a rival's style across the moves of a game.
 
 Generative AI (Claude, and GPT models through Codex and Cursor) was used to help build the experiment harness and candidate agents, and to run and summarise experiments. The team reviewed the results, re-ran the key checks and can explain every algorithm.
+
+## Catan
+
+Agent: `my_team/catan_agent.py`. Offline tools: `my_team/train_catan.py` (training) and `my_team/compare_catan.py` (head-to-head benchmark).
+
+### Problem formulation
+
+- **Environment:** two players, 7 VP to win, no trading between players, bank and port trades allowed. Dice and the development deck are random, and the rival's hand is hidden. The whole game shares a 5-second clock.
+- **Observations:** the public board, buildings, roads, card counts, played development cards and bonuses, our own hand, the legal actions, and the full public log.
+- **Actions:** the `id` of one legal action.
+- **Objective:** reach 7 VP first.
+- **Planning level:** the agent plans over *goals* (what we are saving for), not single actions.
+
+| Goal | Preconditions | Effect |
+|---|---|---|
+| CITY | We own a settlement and have fewer than 4 cities | +1 VP, doubles a node's production |
+| SETTLEMENT | A free spot touching our roads (distance rule), fewer than 5 settlements | +1 VP, new production |
+| ROAD | No such spot yet, but one reachable within 4 roads that avoid rival roads and buildings | Unlocks SETTLEMENT |
+| DEVELOPMENT_CARD | Cards left in the deck | Knights toward Largest Army (+2 VP), or a VP card |
+
+The cost of each goal is a precondition on the hand (`_goal_options`, `_deficit`). The chosen goal (`_choose_goal`) has the highest value `goal value − 0.7 × cards still missing`. Every legal action is then scored by how it serves that goal (`_score_play`):
+- **Builds:** a city or settlement always scores high, and one that reaches 7 VP always wins the choice.
+- **Bank or port trade:** taken only if it reduces the cards missing for the goal without spending a card the goal needs. With more than 7 cards, a harmless trade is preferred to risking a discard on a 7.
+- **Year of Plenty:** picks the cards the goal is missing. **Monopoly:** names the resource the tracker says the rival holds.
+- **Roads:** the first edge of the shortest path (breadth-first search, `_road_plan`) to the best reachable spot.
+- **Knights:** played when the robber blocks us or when the card wins Largest Army.
+- **Robber** (`_score_robber`): the tile that costs the rival the most production, weighted up if it produces what the rival lacks for its next build, avoiding our own tiles, preferring tiles where we can steal.
+
+### Algorithms
+
+**What we deduce with certainty from public events (`_Tracker`).** The agent replays the log with the engine's own rules: dice payouts (including "if the bank can't pay everyone, nobody is paid"), the free payout of the second starting settlement, free starting roads and Road Building roads, builds, bank trades, steals, Monopoly and Year of Plenty. The rival's hand is therefore known exactly, except after a rival discard, where only the count is public. That loss is spread over the hand in proportion, and the estimate is rescaled to the rival's public card count at every decision. Measured when it was added (PR #3), against the engine's true hidden hands over 200 games (10,970 decisions): **exact in 85.7% of decisions, mean error 0.17 cards**, and every miss followed a hidden discard.
+
+**Baseline (`heuristic_policy`).** The planner above with 24 hand-set numbers (`BASE_PARAMS`), and nothing learned.
+
+**Advanced (`act`).** The same planner, plus:
+1. `PARAMS`, tuned by self-play (see Training).
+2. A learned value for each (state, goal) pair, `Q[goal_state, goal]`.
+3. **Longest Road race** (`_longest_road`, `_road_race_score`): our longest trail is recomputed with each candidate road, stopping at rival buildings. A road that takes Longest Road scores like a settlement (97), and 1000 if it wins the game. A road that gets within 1 of the rival's Longest Road scores 30.
+4. **Opening lookahead in snake order** (`_opening_value`): the first settlement is scored together with the best second spot still open after the rival's picks in between.
+5. If the advanced policy throws or returns an illegal id, `act` falls back to the baseline, then to the first legal action.
+
+**The learned MDP abstraction (explicit learned value):**
+- **State** (`goal_state`): my VP (0–6); rival VP band (0–2, 3–4, 5+); settlement spot ready (0/1); wheat + ore production band; wood + brick production band; rival one card or less from a build (0/1).
+- **Actions:** the open goals.
+- **Reward:** VP gained until our next decision, ±2 at the end of the game.
+- **Update** (`q_update`): `Q(s,g) ← Q(s,g) + α(r + γ max_g' Q(s',g') − Q(s,g))`, ε-greedy over goals.
+- **Policy:** raw Q is mostly the luck shared by every goal in a state, so the policy adds the *advantage* (Q(s,g) minus the average over the open goals), and only when training has tried every open goal in that state (`_goal_advantages`).
+- `state_features` returns the phase plus `goal_state`. `action_value` is the advanced score of an action plus the advantage of the goal it serves.
+
+**Dice and hidden cards.** No expectiminimax or tree search. Dice enter through production in pips, hidden cards through the tracker.
+
+### Baseline against improved version
+
+All comparisons use `compare_catan.py`: every seed is played from both seats, ± is a 95% interval, and seeds are from 500,000 up, which training never uses.
+
+Current `main` (commit `6c29208`):
+
+| Matchup | Games | Win rate of the first |
+|---|---|---|
+| Advanced (`act`) vs baseline (`heuristic_policy`) | 3,000 | **56.0% ± 1.8%** |
+| Advanced vs demo A | 3,000 | 86.3% ± 1.2% |
+| Baseline vs demo A | 3,000 | 84.4% ± 1.3% |
+| Advanced vs demo B (random) | 1,000 | 100% |
+
+How the version history got there:
+
+| Version | Change | Result |
+|---|---|---|
+| v1 (PR #2) | Goal planner, robber, required functions, empty Q-table | 83/100 vs demo A, 100/100 vs demo B |
+| v2 (PR #3) | Rival tracker, tuned `PARAMS`, Q-table over goals | 53.1% vs v1-style baseline over 1,000 games; the Q-table alone added 50.0% (neutral) |
+| v3 (PR #7, current) | Longest Road race, opening lookahead, safer fallback | **54.3% ± 1.4%** vs v2 over 5,000 games |
+
+#### Everything we tested
+
+Each row is a change to the agent of the time, played head to head against the version without it. 3,000 games gives an interval of about ±1.8%, so anything inside 48.2–51.8% is luck, and we did not keep it.
+
+| Idea | Result | Kept? |
+|---|---|---|
+| Rival hand tracker + tuned parameters (PR #3) | 53.4% vs baseline (tuning alone), 1,000 games | yes |
+| Goal Q-table (PR #3) | 50.0% vs tuned only; 3× and 6× weight: 49.0%, 48.2% | kept at weight 1 (required learned value; neutral) |
+| Longest Road race (PR #7) | 53.7%, 3,000 games | yes |
+| Opening lookahead in snake order (PR #7) | 50.9% alone, 55.0% together with the road race, 3,000 games | yes (together) |
+| Cut the rival's road with a settlement | 55.1% vs 55.0% without | no |
+| Buy development cards for the Largest Army race | 50.0–50.1% | no |
+| Buy development cards at 5+ VP | 50.7–50.9% | no |
+| Longest Road as a goal that trades fund | 49.6% | no |
+| Count the second settlement's starting cards | 50.7% | no |
+| Exact Longest Road count matching the engine (9,216/9,216 observations) | 50.3% ± 1.4%, 5,000 games | no |
+| Monte Carlo opening, upper bound: rollouts on the true game, our heuristic as rollout, 60 sims per spot | 54.8% ± 4.0%, 600 games, but about 9 s per game | no: breaks the 5 s clock |
+| Same upper bound, 8 sims per spot | 52.6% ± 2.2%, 2,000 games | no |
+| Same upper bound, fast priority rollout, 40 sims per spot | 51.1% ± 2.2%, 2,000 games | no |
+| Monte Carlo opening, legal version (no hidden information) | 52.1% ± 1.8% (seeds 500,000+), then 50.7% ± 1.8% on fresh seeds 700,000+; pooled 51.4% ± 1.3%, slowest game 1.78 s | no: failed confirmation |
+| Monte Carlo mid-game, upper bound (true state, top 3 actions, 6 sims each) | 44.2% ± 4.0%, 600 games | no: rollout noise overrides good choices |
+| Q-table switched off | 50.2% | no difference |
+| Knight scored below rolling | 49.9% | no |
+| Build spare roads only with more than 7 cards | 50.0% | no |
+| Robber: 3× weight on tiles the rival needs | 50.9% | no |
+| Robber: 3× steal bonus | 50.0% | no |
+| Robber: 3× penalty on our own tiles | 49.9% | no |
+| Spare-card development buys scored lower (30) or higher (62) | 50.0%, 50.0% | no |
+| Partial trades scored lower (20) or higher (60) | 50.0%, 50.0% | no |
+| Trade away more cards above 7 | 50.0% | no |
+| Plan roads up to 6 deep instead of 4 | 50.0% | no |
+| Penalise ending the turn with more than 7 cards | 48.8% | no |
+
+TODO: experiments still running at the time of writing. Add their final results here, and update the current-`main` table if the agent changes.
+
+What we learned:
+1. **Planning changes made the real gains** (rival tracker, Longest Road race, opening lookahead). Tuning single numbers moved nothing: 13 single-parameter screens all landed inside 48.8–50.9%.
+2. **The learned Q-table is neutral.** It changes the goal in about 3.7% of turns, more weight makes the agent slightly worse, and switching it off gives 50.2%. Our explanation: with dice and hidden cards, each (state, goal) value is very noisy, and the planner already ranks goals well. We keep it at weight 1, where it can't hurt.
+3. **Monte Carlo rollouts are too slow or too noisy here.** Even with perfect information, the opening gain fits the 5 s clock only at about +1 to +2 points, which did not survive fresh seeds.
+
+### Time and memory
+
+- No search, only arithmetic over the 54 nodes. The slowest of 3,000 games used 0.13 s of thinking out of the 5 s clock.
+- The board model is built once per game. The tracker replays only the log entries it hasn't seen yet.
+- Below 0.2 s left, the agent returns the first legal action. Any exception falls back to the baseline, then to a legal action.
+- The Q-table (1,442 entries) and the parameters are stored inside the file, about 87 KB in total.
+
+### Limits
+
+- No lookahead over the rival: the agent doesn't block the rival's best spot or race them for it.
+- The robber ignores the rival's possible hidden VP cards.
+- The Longest Road count used in planning is a simpler trail search than the engine's exact rule. The exact version gave nothing (50.3%).
+- The learned table barely matters. A function approximator (for example a linear value over production features), or a reward based on how many turns we win by, would probably learn more than a table.
+
+Generative AI was used to assist with implementing, testing and documenting the Catan agent. The team reviewed the algorithms and can explain the code and results.
+
+# Use of generative AI
+
+- **Road Trip, Chess, Catan:** Claude (Anthropic), through Claude Code, was used to help write and test the agents, run the experiments and draft this README.
+- **Battleship:** Claude, and GPT models through Codex and Cursor, were used to help build the experiment harness and candidate agents, and to run and summarise experiments.
+- The team reviewed every result, re-ran the key checks, and can explain every algorithm.
+- TODO: each member confirms this statement matches the tools they used.
