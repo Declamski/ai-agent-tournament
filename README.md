@@ -2,7 +2,7 @@
 
 ## Members
 
-- TODO: full names of every member (4 to 6 people). GitHub accounts on this repo: Declamski (Declan), kaspersen-will (wil), javocruz.
+- TODO: full names of every member (4 to 6 people). Names seen on this repo so far: Declan van Dam (Declamski), Will Kaspersen (kaspersen-will), javocruz, Rodrigo Blanco, Allawi (Allaawii).
 
 ## Algorithms implemented
 
