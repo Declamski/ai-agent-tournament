@@ -402,7 +402,8 @@ Several ideas were tested and rejected because they tied or lost:
 
 The filter is vectorised with NumPy. A game takes 0.1–0.25 s of the 5 s clock, the slowest turn is under 0.1 s, and peak memory is 33 MB. We imitated a slow Colab machine with the official judge in a Linux / Python 3.12 container, with the 2 GB limit enforced:
 - half a CPU: at most 0.39 s per game;
-- a quarter of a CPU: at most 1.63 s.
+- a quarter of a CPU: at most 1.63 s;
+- an emulated Colab machine (x86, 2 vCPUs, 12.7 GB): at most 0.14 s, and 0.34 s on half a CPU (`results/battleship/colab/COLAB.md`).
 
 A safety layer checks every answer:
 - below 1 s of clock, the filter is skipped and a cheap legal hunt-and-target shot is used;
