@@ -29,6 +29,7 @@ The whole game shares a 5-second clock, so there is no search, only cheap
 arithmetic over the 54 nodes.
 """
 import random
+import time
 from collections import deque
 
 RESOURCES = ("WOOD", "BRICK", "SHEEP", "WHEAT", "ORE")
@@ -76,6 +77,7 @@ Q = {'(2, 0, 0, 0, 0, 0)|CITY': 0.272, '(2, 0, 0, 0, 0, 0)|DEVELOPMENT_CARD': 0.
 # train_catan.py; each was kept only if it beat the version without it).
 ADVANCED = {"open_second": 1.0, "open_cards": 0.0, "lr_take": 97.0, "lr_chase": 30.0}
 ADVANCED_PARAMS = {**PARAMS, **ADVANCED}
+MC_OPENING = True  # Monte Carlo choice of starting settlements, see _mc_settlement
 
 Q_WEIGHT = 1.0  # Q is in victory points, the same scale as the goal values
 ALPHA, GAMMA = 0.1, 0.95
@@ -736,6 +738,137 @@ def _best(observation, P, use_q):
 
 
 # ---------------------------------------------------------------------------------
+# Monte Carlo opening (advanced policy only)
+# ---------------------------------------------------------------------------------
+# During placement nothing is hidden and no dice have been rolled, so the exact
+# position can be rebuilt in catanatron (used only to simulate the rules). For the
+# few best settlement spots by the lookahead above, we play quick simulated games
+# to the end with a fast priority policy for both sides, and keep the spot that
+# wins most often. Every spot is simulated on the same dice sequences (seeded per
+# simulation), so differences come from the spot, not the luck.
+
+MC = {"candidates": 3, "min_sims": 8, "share": 0.15, "cap_s": 1.0, "reserve_s": 0.5, "clockless_s": 5.0}
+_FAST_ORDER = {"BUILD_CITY": 0, "BUILD_SETTLEMENT": 1, "BUY_DEVELOPMENT_CARD": 2, "PLAY_KNIGHT_CARD": 3,
+               "BUILD_ROAD": 4, "ROLL": 5, "MOVE_ROBBER": 6, "END_TURN": 7}
+
+
+def _rebuild_game(observation):
+    """The position during placement as a catanatron Game, with us as one colour.
+
+    Returns (game, my_colour). Node ids are fixed per tile coordinate, so only the
+    resources, numbers and port resources need copying onto the base map."""
+    from catanatron import Color, Game
+    from catanatron.models.map import BASE_MAP_TEMPLATE, PORT_DIRECTION_TO_NODEREFS, CatanMap, Port
+    from catanatron.models.player import SimplePlayer
+
+    catan_map = CatanMap.from_template(BASE_MAP_TEMPLATE)
+    land = {tuple(t["tile"]): t for t in observation["board"]["tiles"]}
+    for coord, tile in catan_map.land_tiles.items():
+        info = land[coord]
+        tile.resource, tile.number = info["resource"], info["number"]
+    port_of = {frozenset(p["nodes"]): p["resource"] for p in observation["board"]["ports"]}
+    for tile in catan_map.tiles.values():
+        if isinstance(tile, Port):
+            a, b = PORT_DIRECTION_TO_NODEREFS[tile.direction]
+            tile.resource = port_of[frozenset((tile.nodes[a], tile.nodes[b]))]
+    catan_map = CatanMap.from_tiles(catan_map.tiles)
+
+    game = Game([SimplePlayer(Color.RED), SimplePlayer(Color.BLUE)], seed=1,
+                vps_to_win=observation["vps_to_win"], catan_map=catan_map)
+    first, second = game.state.colors
+    log = observation["log"]
+    we_start = not log or log[0]["player"] == "me"
+    me = first if we_start else second
+    colour = {"me": me, "opponent": second if me == first else first}
+    for entry in log:
+        if entry["type"] not in ("BUILD_SETTLEMENT", "BUILD_ROAD"):
+            continue
+        target = entry.get("node") if entry["type"] == "BUILD_SETTLEMENT" else tuple(sorted(entry["edge"]))
+        for action in game.state.playable_actions:
+            value = tuple(sorted(action.value)) if entry["type"] == "BUILD_ROAD" else action.value
+            if action.action_type.value == entry["type"] and action.color == colour[entry["player"]] \
+                    and value == target:
+                game.execute(action)
+                break
+        else:
+            raise ValueError("could not replay the placement log")
+    if game.state.current_color() != me:
+        raise ValueError("rebuilt game is not on our turn")
+    return game, me
+
+
+def _fast_playout(game, me):
+    """Plays a copy to the end with a fixed priority list. 1 for our win, else 0
+    (0.5 for a draw), plus a small share of the VP margin to break ties."""
+    production = game.state.board.map.node_production
+    while game.winning_color() is None and game.state.num_turns < 200:
+        actions = game.state.playable_actions
+        if len(actions) > 1:
+            if game.state.is_initial_build_phase and actions[0].action_type.value == "BUILD_SETTLEMENT":
+                action = max(actions, key=lambda a: sum(production[a.value].values()))
+            else:
+                best = min(_FAST_ORDER.get(a.action_type.value, 8) for a in actions)
+                options = [a for a in actions if _FAST_ORDER.get(a.action_type.value, 8) == best]
+                if best == _FAST_ORDER["MOVE_ROBBER"]:
+                    options = [a for a in options if a.value[1] is not None] or options
+                action = random.choice(options)
+        else:
+            action = actions[0]
+        game.execute(action)
+    state = game.state
+    mine = state.player_state[f"P{state.color_to_index[me]}_ACTUAL_VICTORY_POINTS"]
+    theirs = max(state.player_state[f"P{i}_ACTUAL_VICTORY_POINTS"] for i in range(len(state.colors))
+                 if state.colors[i] != me)
+    winner = game.winning_color()
+    if winner is None:
+        result = 1.0 if mine > theirs else 0.0 if mine < theirs else 0.5
+    else:
+        result = 1.0 if winner == me else 0.0
+    return result + 0.01 * (mine - theirs)
+
+
+def _mc_budget(observation):
+    remaining = observation.get("time_remaining_s")
+    if remaining is None:  # offline: budget as if the clock were full
+        remaining = MC["clockless_s"]
+    return min(MC["cap_s"], max(0.0, (remaining - MC["reserve_s"]) * MC["share"]))
+
+
+def _mc_settlement(observation, scores):
+    """Pick among the best spots by simulation; None if there is no time for it."""
+    budget = _mc_budget(observation)
+    if budget <= 0.05:
+        return None
+    deadline = time.perf_counter() + budget
+    ranked = sorted((a for a in observation["actions"] if a["type"] == "BUILD_SETTLEMENT"),
+                    key=lambda a: (-scores[a["id"]], a["id"]))[:MC["candidates"]]
+    if len(ranked) < 2:
+        return None
+    saved = random.getstate()
+    try:
+        game, me = _rebuild_game(observation)
+        from catanatron.models.enums import Action, ActionType
+        starts = []
+        for a in ranked:
+            child = game.copy()
+            child.execute(Action(me, ActionType.BUILD_SETTLEMENT, a["node"]))
+            starts.append(child)
+        totals = [0.0] * len(ranked)
+        sims = 0
+        while time.perf_counter() < deadline:
+            for i, start in enumerate(starts):
+                random.seed(7919 * (sims + 1))  # same dice sequence for every spot
+                totals[i] += _fast_playout(start.copy(), me)
+            sims += 1
+        if sims < MC["min_sims"]:
+            return None
+        best = max(range(len(ranked)), key=lambda i: (totals[i], -i))
+        return ranked[best]["id"]
+    finally:
+        random.setstate(saved)
+
+
+# ---------------------------------------------------------------------------------
 # Entry point and required functions
 # ---------------------------------------------------------------------------------
 
@@ -746,6 +879,14 @@ def act(observation):
     remaining = observation.get("time_remaining_s")
     if remaining is not None and remaining < 0.2:
         return {"action": actions[0]["id"]}
+    try:
+        if MC_OPENING and observation["phase"] == "initial_placement" \
+                and actions[0]["type"] == "BUILD_SETTLEMENT":
+            choice = _mc_settlement(observation, _scores(observation, ADVANCED_PARAMS, True))
+            if choice in legal:
+                return {"action": choice}
+    except Exception:
+        pass
     try:
         choice = _best(observation, ADVANCED_PARAMS, True)
         if choice in legal:
